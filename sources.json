@@ -1,43 +1,118 @@
 {
+  "schema_version": "1.2",
   "sources": [
     {
-      "id": "vake_rss",
-      "name": "VAKE – Vantaan ja Keravan hyvinvointialue",
-      "area": "Uusimaa",
-      "feed_type": "rss",
-      "url": "https://www.vakehyva.fi/",
-      "feed_url": "https://www.vakehyva.fi/fi/rss/avoimet-tyopaikat",
-      "active": true
-    },
-    {
-      "id": "hus_oracle",
+      "id": "hus",
       "name": "HUS Helsingin yliopistollinen sairaala",
       "area": "Uusimaa",
+      "sector": "erityis",
+      "url": "https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1",
+      "feed_url": "https://ejnv.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1,limit=50",
       "feed_type": "oracle_ce",
-      "url": "https://www.hus.fi/tietoa-meista/ura-husissa",
-      "feed_url": "https://ejnv.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?finder=selectReqs;siteId=CX_1,limit=50",
       "active": true
     },
     {
       "id": "kuntarekry_all",
-      "name": "Kuntarekry",
+      "name": "Kuntarekry (hyvinvointialueet ja kaupungit)",
       "area": "Koko Suomi",
-      "feed_type": "kuntarekry_json",
+      "sector": "kaupunki",
       "url": "https://www.kuntarekry.fi/",
-      "feed_url": "https://www.kuntarekry.fi/api/v1/jobs?limit=100",
+      "feed_url": "https://kuntarekry.fi/fi/api/json-jobs/",
+      "feed_type": "kuntarekry_json",
       "active": true
     },
     {
       "id": "tyomarkkinatori",
-      "name": "Työmarkkinatori",
+      "name": "Työmarkkinatori (koko Suomi)",
       "area": "Koko Suomi",
+      "sector": "julkinen",
+      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat",
+      "feed_url": "https://tyomarkkinatori.fi/api/jobpostingfulltext/search/v2/search",
       "feed_type": "tyomarkkinatori_post",
-      "url": "https://tyomarkkinatori.fi/",
-      "feed_url": "https://tyomarkkinatori.fi/api/jobpostingsearch/v1/search",
-      "queries": ["lääkäri", "kandi", "amanuenssi"],
-      "max_pages": 3,
+      "queries": ["lääkäri", "amanuenssi", "kandi"],
       "page_size": 30,
+      "max_pages": 8,
       "active": true
+    },
+    {
+      "id": "vake",
+      "name": "Vantaan ja Keravan hyvinvointialue (VAKE)",
+      "area": "Uusimaa",
+      "sector": "hyva",
+      "url": "https://vakehyva.fi",
+      "feed_url": "https://vakehyva.rekrytointi.com/paikat/?o=A_RSS&jgid=1",
+      "feed_type": "rss",
+      "active": true
+    },
+    {
+      "id": "keusote_rss",
+      "name": "Keski-Uudenmaan hyvinvointialue (Keusote, vanha RSS)",
+      "area": "Uusimaa",
+      "sector": "hyva",
+      "url": "https://www.keusote.fi",
+      "feed_url": "",
+      "feed_type": "rss",
+      "active": false
+    },
+    {
+      "id": "soite_rss",
+      "name": "Keski-Pohjanmaan hyvinvointialue (Soite)",
+      "area": "Keski-Pohjanmaa",
+      "sector": "hyva",
+      "url": "https://soite.fi",
+      "feed_url": "",
+      "feed_type": "rss",
+      "active": false
+    },
+    {
+      "id": "siunsote_rss",
+      "name": "Pohjois-Karjalan hyvinvointialue (Siun sote)",
+      "area": "Pohjois-Karjala",
+      "sector": "hyva",
+      "url": "https://www.siunsote.fi",
+      "feed_url": "",
+      "feed_type": "rss",
+      "active": false
+    },
+    {
+      "id": "ekhva_ta",
+      "name": "Etelä-Karjalan hyvinvointialue (TalentAdore)",
+      "area": "Etelä-Karjala",
+      "sector": "hyva",
+      "url": "https://ekhva.career.talentadore.com/",
+      "feed_url": "",
+      "feed_type": "talentadore",
+      "active": false
+    },
+    {
+      "id": "itauusimaa_ta",
+      "name": "Itä-Uudenmaan hyvinvointialue (TalentAdore)",
+      "area": "Uusimaa",
+      "sector": "hyva",
+      "url": "https://itauusimaa.fi/rekry/",
+      "feed_url": "",
+      "feed_type": "talentadore",
+      "active": false
+    },
+    {
+      "id": "pohjoissavo_ta",
+      "name": "Pohjois-Savon hyvinvointialue (TalentAdore)",
+      "area": "Pohjois-Savo",
+      "sector": "hyva",
+      "url": "https://pshyvinvointialue.fi",
+      "feed_url": "",
+      "feed_type": "talentadore",
+      "active": false
+    },
+    {
+      "id": "satakunta_ta",
+      "name": "Satakunnan hyvinvointialue (TalentAdore)",
+      "area": "Satakunta",
+      "sector": "hyva",
+      "url": "https://satakunnanhyvinvointialue.fi/rekry/",
+      "feed_url": "",
+      "feed_type": "talentadore",
+      "active": false
     }
   ]
 }
