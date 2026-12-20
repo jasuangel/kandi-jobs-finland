@@ -14,11 +14,24 @@ SOURCES_PATH = ROOT / "sources.json"
 JOBS_PATH = ROOT / "jobs.json"
 
 AREAS = [
-    ("Uusimaa", ["uusimaa", "helsinki", "espoo", "vantaa", "hus", "länsi-uusimaa", "keski-uusimaa", "itä-uusimaa"]),
+    ("Uusimaa", ["uusimaa", "helsinki", "espoo", "vantaa", "kerava", "hus", "vake", "keusote", "länsi-uusimaa", "keski-uusimaa", "itä-uusimaa"]),
     ("Varsinais-Suomi", ["varsinais-suomi", "turku", "varha"]),
     ("Pirkanmaa", ["pirkanmaa", "tampere", "pirha"]),
     ("Pohjois-Pohjanmaa", ["pohjois-pohjanmaa", "oulu", "pohde"]),
     ("Pohjois-Savo", ["pohjois-savo", "kuopio", "pshyvinvointialue"]),
+    ("Etelä-Karjala", ["etelä-karjala", "lappeenranta", "ekhva"]),
+    ("Etelä-Pohjanmaa", ["etelä-pohjanmaa", "seinäjoki", "hyvaep"]),
+    ("Etelä-Savo", ["etelä-savo", "mikkeli", "etelä-savon hyvinvointialue"]),
+    ("Kainuu", ["kainuu", "kajaani", "kainuun hyvinvointialue"]),
+    ("Kanta-Häme", ["kanta-häme", "hämeenlinna", "omahame"]),
+    ("Keski-Pohjanmaa", ["keski-pohjanmaa", "kokkola", "soite"]),
+    ("Keski-Suomi", ["keski-suomi", "jyväskylä", "hyvaks"]),
+    ("Kymenlaakso", ["kymenlaakso", "kotka", "kouvola", "kymenhva"]),
+    ("Lappi", ["lappi", "rovaniemi", "lapha"]),
+    ("Pohjanmaa", ["pohjanmaa", "vaasa", "österbotten", "pohjanmaan hyvinvointialue"]),
+    ("Pohjois-Karjala", ["pohjois-karjala", "joensuu", "siun sote", "siunsote"]),
+    ("Päijät-Häme", ["päijät-häme", "lahti", "paijatha"]),
+    ("Satakunta", ["satakunta", "pori", "satakunnan hyvinvointialue"]),
 ]
 
 
