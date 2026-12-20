@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "sources": [
-    { "id": "hus", "name": "HUS Helsingin yliopistollinen sairaala", "area": "Uusimaa", "sector": "erityis", "url": "https://www.hus.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "hus", "name": "HUS Helsingin yliopistollinen sairaala", "area": "Uusimaa", "sector": "erityis", "url": "https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/jobs?mode=location", "feed_url": "https://ejnv.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1,limit=50", "feed_type": "oracle_ce", "active": true },
     { "id": "hel", "name": "Helsingin kaupunki", "area": "Uusimaa", "sector": "kaupunki", "url": "https://www.hel.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
     { "id": "lakeus", "name": "Pohjois-Pohjanmaan hyvinvointialue (Pohteen)", "area": "Pohjois-Pohjanmaa", "sector": "hyva", "url": "https://pohde.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
     { "id": "pirha", "name": "Pirkanmaan hyvinvointialue", "area": "Pirkanmaa", "sector": "hyva", "url": "https://www.pirha.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
