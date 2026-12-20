@@ -12,7 +12,6 @@
   --bg: #f4f7f8;
   --blue: #126b78;
   --blue-hover: #0e5661;
-  --blue2: #e8f4f5;
   --hero: #103d4a;
   --green: #24744d;
   --green-bg: #e5f4eb;
@@ -20,10 +19,7 @@
   --amber-bg: #fff2d8;
   --red: #a43b3b;
   --red-bg: #fae9e9;
-  --shadow-sm: 0 2px 6px rgba(16, 61, 74, 0.04);
-  --shadow-md: 0 12px 32px rgba(16, 61, 74, 0.14);
 }
-
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; overflow-x: hidden; }
 body {
@@ -31,7 +27,6 @@ body {
   color: var(--ink);
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-
 header {
   background: #fff;
   border-bottom: 1px solid var(--line);
@@ -42,18 +37,10 @@ header {
   gap: 16px;
   flex-wrap: wrap;
 }
-.brand-wrap { min-width: 220px; }
-.brand { font-size: 23px; font-weight: 800; letter-spacing: -.5px; line-height: 1.1; }
+.brand { font-size: 23px; font-weight: 800; }
 .brand span { color: var(--blue); }
-.tagline { color: var(--muted); margin-top: 3px; font-size: 14px; }
-.header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-main {
-  max-width: 1180px;
-  margin: 24px auto;
-  padding: 0 20px;
-}
-
+.tagline { color: var(--muted); font-size: 14px; }
+main { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
 .hero {
   background: var(--hero);
   color: #fff;
@@ -63,105 +50,57 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
 }
-.hero h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
-.hero p { margin: 0; color: #d9e8eb; max-width: 700px; }
-.hero-badge {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.22);
-  color: #eef7f8;
-  padding: 8px 14px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
+.hero h1 { margin: 0 0 8px; font-size: 30px; }
+.hero p { margin: 0; color: #d9e8eb; }
 .notice {
   background: #e8f4f5;
   border: 1px solid #b7d7dc;
   color: #103d4a;
   padding: 12px 15px;
   border-radius: 10px;
-  margin: 14px 0 20px;
+  margin-bottom: 18px;
   font-size: 14px;
 }
-.notice.warn {
-  background: #fff7e6;
-  border-color: #efd9a5;
-  color: #6d4c08;
-}
-
+.notice.warn { background: #fff7e6; border-color: #efd9a5; color: #6d4c08; }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(140px, 1fr));
   gap: 12px;
-  margin: 18px 0 22px;
+  margin-bottom: 20px;
 }
 .stat {
   background: #fff;
   border: 1px solid var(--line);
-  padding: 14px 16px;
   border-radius: 12px;
-  box-shadow: var(--shadow-sm);
+  padding: 14px 16px;
 }
-.stat b { display: block; font-size: 22px; line-height: 1.2; color: var(--ink); }
-.stat b.accent-green { color: var(--green); }
-.stat b.accent-blue { color: var(--blue); }
-.stat small { color: var(--muted); font-size: 13px; }
-
-.layout {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 18px;
-  align-items: start;
-}
-
-.panel, .job {
+.stat b { display: block; font-size: 22px; }
+.layout { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: start; }
+.panel, .job, .source {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
-  box-shadow: var(--shadow-sm);
 }
-.panel {
-  padding: 18px;
-  position: sticky;
-  top: 16px;
-}
-.panel h2 { font-size: 17px; margin: 0 0 12px; }
-
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 650;
-  margin: 12px 0 5px;
-  color: var(--ink);
-}
+.panel { padding: 18px; position: sticky; top: 16px; }
+label { display: block; font-size: 13px; font-weight: 650; margin: 12px 0 5px; }
 input, select, textarea {
   width: 100%;
   padding: 9px 11px;
   border: 1px solid #cbd7dc;
   border-radius: 9px;
-  background: #fff;
-  color: var(--ink);
   font: inherit;
-  transition: border-color .15s, box-shadow .15s;
+  background: #fff;
 }
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(18, 107, 120, 0.14);
-}
-textarea { resize: vertical; min-height: 82px; }
-
+textarea { min-height: 82px; resize: vertical; }
 button, .btn {
   border: 0;
   border-radius: 9px;
   background: var(--blue);
   color: #fff;
-  padding: 10px 14px;
+  padding: 9px 13px;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -169,68 +108,33 @@ button, .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   text-decoration: none;
-  transition: background .15s, transform .08s;
 }
 button:hover, .btn:hover { background: var(--blue-hover); }
 button.secondary, .btn.secondary { background: #edf3f5; color: var(--ink); }
-button.secondary:hover, .btn.secondary:hover { background: #dfe9ec; }
-button.danger { background: var(--red-bg); color: var(--red); padding: 7px 10px; font-size: 13px; }
 button.sm, .btn.sm { padding: 7px 11px; font-size: 13px; }
-
-.filter-actions { display: flex; gap: 8px; margin-top: 16px; }
+button.danger { background: var(--red-bg); color: var(--red); padding: 7px 10px; font-size: 13px; }
+.filter-actions { display: flex; gap: 8px; margin-top: 14px; }
 .filter-actions button { flex: 1; }
-
-.results-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0 0 12px;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.results-head h2 { font-size: 19px; margin: 0; }
-.results-controls select { width: auto; min-width: 190px; padding: 7px 10px; font-size: 13px; }
-
-.job {
-  padding: 18px;
-  margin-bottom: 12px;
-  transition: border-color .15s, box-shadow .15s;
-}
-.job:hover {
-  border-color: #b7ccd3;
-  box-shadow: 0 6px 18px rgba(16, 61, 74, 0.07);
-}
+.results-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+.results-head h2 { margin: 0; font-size: 19px; }
+.job { padding: 18px; margin-bottom: 12px; }
 .jobtop { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.job h3 { margin: 0; font-size: 17px; line-height: 1.3; }
-.employer { color: var(--muted); margin-top: 3px; font-size: 14px; }
-.badges-right { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.meta { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: #eef3f5;
-  color: #435762;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
+.job h3 { margin: 0; font-size: 17px; }
+.employer { color: var(--muted); font-size: 14px; margin-top: 3px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.meta { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+.pill { padding: 4px 10px; border-radius: 99px; background: #eef3f5; color: #435762; font-size: 12px; font-weight: 700; }
 .pill.a { background: var(--green-bg); color: var(--green); }
 .pill.b { background: var(--amber-bg); color: var(--amber); }
 .pill.c { background: var(--red-bg); color: var(--red); }
-.pill.live { background: #e8f4f5; color: var(--blue); border: 1px solid #c6dfe3; }
+.pill.live { background: #e8f4f5; color: var(--blue); }
 .pill.user { background: #ede9fe; color: #5b21b6; }
-
-.job p { margin: 8px 0; color: #435762; font-size: 14.5px; }
 .jobfoot {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
   align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
   border-top: 1px solid #edf1f3;
   padding-top: 12px;
@@ -238,36 +142,11 @@ button.sm, .btn.sm { padding: 7px 11px; font-size: 13px; }
   font-size: 13px;
   color: var(--muted);
 }
-.job-dates { display: flex; gap: 14px; flex-wrap: wrap; }
-.job-dates span b { color: var(--ink); font-weight: 650; }
 .job-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-.empty {
-  padding: 36px 24px;
-  text-align: center;
-  background: #fff;
-  border: 1px dashed #b9c9cf;
-  border-radius: 14px;
-  color: var(--muted);
-}
-
-.sources {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.sources h2 { font-size: 20px; margin: 0 0 12px; }
+.sources { margin-top: 28px; }
 .sourcegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.source {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 13px 14px;
-}
-.source b { display: block; font-size: 14.5px; }
-.source small { color: var(--muted); font-size: 12.5px; display: block; margin: 2px 0 8px; }
-.source a { font-size: 12px; color: var(--blue); text-decoration: none; font-weight: 600; }
-
+.source { padding: 13px 14px; }
+.source small { display: block; color: var(--muted); margin: 4px 0 8px; }
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -279,154 +158,71 @@ button.sm, .btn.sm { padding: 7px 11px; font-size: 13px; }
   z-index: 1000;
 }
 .modal-backdrop.open { display: flex; }
-.modal {
-  background: #fff;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 620px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--line);
-}
-.modal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--line);
-}
-.modal-head h2 { margin: 0; font-size: 20px; }
-.modal-close {
-  background: #edf3f5;
-  color: var(--ink);
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 18px;
-}
+.modal { background: #fff; border-radius: 16px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
+.modal-head, .modal-foot { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.modal-foot { border-bottom: 0; border-top: 1px solid var(--line); }
 .modal-body { padding: 18px 20px; }
-.modal-foot {
-  padding: 14px 20px 18px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 12px 14px;
-  margin: 14px 0;
-  font-size: 13.5px;
-}
-.detail-grid small { display: block; color: var(--muted); font-size: 12px; }
-
-footer {
-  max-width: 1180px;
-  margin: 34px auto;
-  padding: 0 20px 36px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-@media (max-width: 900px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .sourcegrid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; }
-  .panel { position: static; }
-}
-@media (max-width: 520px) {
-  .sourcegrid, .form-grid-2, .detail-grid { grid-template-columns: 1fr; }
-  .jobtop { flex-direction: column; }
-}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } .sourcegrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .panel { position: static; } }
+@media (max-width: 520px) { .sourcegrid, .grid-2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="brand-wrap">
+  <div>
     <div class="brand">Kandi Jobs <span>Finland</span></div>
-    <div class="tagline">Lääketieteen opiskelijoille sopivat työmahdollisuudet – yhdestä paikasta.</div>
+    <div class="tagline">Lääketieteen opiskelijoille sopivat työmahdollisuudet</div>
   </div>
-  <div class="header-actions">
-    <button id="openAddJobBtn" type="button">+ Lisää oma ilmoitus</button>
-  </div>
+  <button id="openAddBtn" type="button">+ Lisää oma ilmoitus</button>
 </header>
 
 <main>
   <section class="hero">
     <div>
       <h1>Löydä seuraava työpaikkasi kandina.</h1>
-      <p>Kokoamme yhteen lääketieteen opiskelijoille sopivia tehtäviä hyvinvointialueilta, HUSista, Kuntarekrystä, Työmarkkinatorilta ja VAKEn RSS-syötteestä.</p>
+      <p>Päivittyvä kooste hyvinvointialueiden, HUSin, Kuntarekryn ja Työmarkkinatorin ilmoituksista.</p>
     </div>
-    <div class="hero-badge">A/B/C-soveltuvuusluokittelu</div>
+    <div class="pill live">A/B/C-luokittelu</div>
   </section>
 
-  <div id="statusNotice" class="notice">Ladataan uusimpia työpaikkoja tiedostosta <code>jobs.json</code>...</div>
+  <div id="statusNotice" class="notice">Ladataan tiedostoa <code>jobs.json</code>...</div>
 
   <div class="stats">
     <div class="stat"><b id="statTotal">0</b><small>näytettävää ilmoitusta</small></div>
-    <div class="stat"><b id="statA" class="accent-green">0</b><small>A-luokan paikkaa</small></div>
-    <div class="stat"><b id="statSources" class="accent-blue">0</b><small>aktiivista lähdettä</small></div>
-    <div class="stat"><b>LK4–LK5</b><small>ensisijainen kohderyhmä</small></div>
+    <div class="stat"><b id="statA">0</b><small>A-luokan paikkaa</small></div>
+    <div class="stat"><b id="statSources">0</b><small>aktiivista lähdettä</small></div>
+    <div class="stat"><b>LK4–LK5</b><small>kohderyhmä</small></div>
   </div>
 
   <div class="layout">
-    <aside class="panel" aria-label="Suodattimet">
-      <h2>Rajaa työpaikkoja</h2>
-
+    <aside class="panel">
+      <h2>Suodattimet</h2>
       <label for="q">Hakusana</label>
-      <input id="q" type="search" placeholder="esim. kandi, amanuenssi, HUS">
-
+      <input id="q" type="search" placeholder="esim. kandi, HUS">
       <label for="area">Alue</label>
-      <select id="area">
-        <option value="">Kaikki alueet</option>
-      </select>
-
+      <select id="area"><option value="">Kaikki alueet</option></select>
       <label for="source">Lähde</label>
-      <select id="source">
-        <option value="">Kaikki lähteet</option>
-      </select>
-
+      <select id="source"><option value="">Kaikki lähteet</option></select>
       <label for="kind">Tehtävätyyppi</label>
       <select id="kind">
-        <option value="">Kaikki tehtävät</option>
-        <option value="Lääkärin sijaisuus">Lääkärin sijaisuus</option>
-        <option value="Osastotyö">Osastotyö</option>
-        <option value="Tutkimus">Tutkimus</option>
-        <option value="Amanuenssuuri">Amanuenssuuri</option>
-        <option value="Muu">Muu</option>
+        <option value="">Kaikki</option>
+        <option>Lääkärin sijaisuus</option>
+        <option>Osastotyö</option>
+        <option>Tutkimus</option>
+        <option>Amanuenssuuri</option>
+        <option>Muu</option>
       </select>
-
-      <label for="lk">Opintovaihe</label>
-      <select id="lk">
-        <option value="">Kaikki vaiheet</option>
-        <option value="LK3">LK3</option>
-        <option value="LK4">LK4</option>
-        <option value="LK5">LK5</option>
-      </select>
-
       <label for="fit">Soveltuvuus</label>
       <select id="fit">
-        <option value="">Kaikki luokat</option>
+        <option value="">Kaikki</option>
         <option value="A">A – vahvistettu</option>
         <option value="B">B – tarkistettava</option>
         <option value="C">C – ei sovellu</option>
       </select>
-
       <div class="filter-actions">
         <button id="applyBtn" type="button">Hae</button>
-        <button id="resetBtn" class="secondary" type="button">Tyhjennä</button>
+        <button id="resetBtn" type="button" class="secondary">Tyhjennä</button>
       </div>
     </aside>
 
@@ -436,17 +232,13 @@ footer {
           <h2>Työpaikkailmoitukset</h2>
           <span id="resultText" class="tagline">Ladataan...</span>
         </div>
-        <div class="results-controls">
-          <select id="sort" aria-label="Järjestys">
-            <option value="fit">Soveltuvuus A–C</option>
-            <option value="newest">Uusimmat ensin</option>
-            <option value="deadline">Pian päättyvät ensin</option>
-          </select>
-        </div>
+        <select id="sort">
+          <option value="fit">Soveltuvuus A–C</option>
+          <option value="newest">Uusimmat ensin</option>
+          <option value="deadline">Pian päättyvät ensin</option>
+        </select>
       </div>
-
-      <div id="jobsList" aria-live="polite"></div>
-
+      <div id="jobsList"></div>
       <div class="sources">
         <h2>Aktiiviset lähteet</h2>
         <div id="sourceGrid" class="sourcegrid"></div>
@@ -455,44 +247,37 @@ footer {
   </div>
 </main>
 
-<footer>
-  Kelpoisuus arvioidaan aina ilmoituksen ehtojen, suoritettujen opintojen ja voimassa olevan lainsäädännön perusteella.
-</footer>
-
-<div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+<div id="detailModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
       <div>
-        <h2 id="detailTitle">Ilmoitus</h2>
+        <h2 id="detailTitle"></h2>
         <div id="detailEmployer" class="employer"></div>
       </div>
-      <button type="button" class="modal-close" data-close="detailModal">&times;</button>
+      <button type="button" class="secondary sm" data-close="detailModal">&times;</button>
     </div>
-    <div class="modal-body" id="detailBody"></div>
-    <div class="modal-foot" id="detailFoot"></div>
+    <div id="detailBody" class="modal-body"></div>
+    <div id="detailFoot" class="modal-foot"></div>
   </div>
 </div>
 
-<div id="addJobModal" class="modal-backdrop" role="dialog" aria-modal="true">
+<div id="addModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
-      <div>
-        <h2>Lisää oma ilmoitus</h2>
-        <div class="employer">Tallentuu selaimeesi (localStorage).</div>
-      </div>
-      <button type="button" class="modal-close" data-close="addJobModal">&times;</button>
+      <h2>Lisää oma ilmoitus</h2>
+      <button type="button" class="secondary sm" data-close="addModal">&times;</button>
     </div>
-    <form id="addJobForm">
+    <form id="addForm">
       <div class="modal-body">
         <label for="newTitle">Tehtävänimike *</label>
         <input id="newTitle" required>
-        <div class="form-grid-2">
+        <div class="grid-2">
           <div><label for="newEmployer">Työnantaja *</label><input id="newEmployer" required></div>
-          <div><label for="newArea">Alue *</label><input id="newArea" required value="Uusimaa"></div>
+          <div><label for="newArea">Alue *</label><input id="newArea" value="Uusimaa" required></div>
         </div>
-        <div class="form-grid-2">
+        <div class="grid-2">
           <div>
-            <label for="newKind">Tehtävätyyppi *</label>
+            <label for="newKind">Tyyppi</label>
             <select id="newKind">
               <option>Lääkärin sijaisuus</option>
               <option>Osastotyö</option>
@@ -502,7 +287,7 @@ footer {
             </select>
           </div>
           <div>
-            <label for="newFit">Soveltuvuus *</label>
+            <label for="newFit">Soveltuvuus</label>
             <select id="newFit">
               <option value="A">A – vahvistettu</option>
               <option value="B">B – tarkistettava</option>
@@ -510,7 +295,7 @@ footer {
             </select>
           </div>
         </div>
-        <div class="form-grid-2">
+        <div class="grid-2">
           <div><label for="newDeadline">Hakuaika päättyy *</label><input id="newDeadline" type="date" required></div>
           <div><label for="newUrl">Linkki *</label><input id="newUrl" type="url" required placeholder="https://..."></div>
         </div>
@@ -518,3 +303,242 @@ footer {
         <textarea id="newDesc" required></textarea>
       </div>
       <div class="modal-foot">
+        <button type="button" class="secondary" data-close="addModal">Peruuta</button>
+        <button type="submit">Tallenna</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const STORAGE_KEY = "kandi_jobs_custom_v3";
+  const $ = id => document.getElementById(id);
+
+  let liveJobs = [];
+  let sources = [];
+  let customJobs = (() => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    catch { return []; }
+  })();
+
+  const esc = s => String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  const cleanText = v => {
+    if (v && typeof v === "object") {
+      return String(v.fi || v.sv || v.en || Object.values(v)[0] || "").trim();
+    }
+    const s = String(v ?? "").trim();
+    const m = s.match(/^\{['"]?(?:fi|sv|en)['"]?:\s*(['"])([\s\S]*)\1\}$/);
+    return m ? m[2].trim() : s;
+  };
+
+  const safeUrl = u => {
+    try { const p = new URL(u); return ["https:", "http:"].includes(p.protocol) ? p.href : "#"; }
+    catch { return "#"; }
+  };
+
+  const fmtDate = iso => {
+    if (!iso) return "–";
+    const p = String(iso).slice(0, 10).split("-");
+    return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+  };
+
+  const fitRank = f => (f === "A" ? 1 : f === "B" ? 2 : 3);
+  const fitCls = f => (f === "A" ? "a" : f === "B" ? "b" : "c");
+  const allJobs = () => [...customJobs, ...liveJobs];
+
+  function populateFilters() {
+    const items = allJobs();
+    const areas = [...new Set(items.map(j => cleanText(j.area)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fi"));
+    const srcs = [...new Set(items.map(j => cleanText(j.source)).filter(Boolean))].sort();
+
+    const aSel = $("area"), aCur = aSel.value;
+    aSel.innerHTML = '<option value="">Kaikki alueet</option>' + areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+    aSel.value = aCur;
+
+    const sSel = $("source"), sCur = sSel.value;
+    sSel.innerHTML = '<option value="">Kaikki lähteet</option>' + srcs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    sSel.value = sCur;
+  }
+
+  function filteredJobs() {
+    const q = $("q").value.trim().toLowerCase();
+    const area = $("area").value;
+    const source = $("source").value;
+    const kind = $("kind").value;
+    const fit = $("fit").value;
+    const sort = $("sort").value;
+
+    const list = allJobs().filter(j => {
+      const title = cleanText(j.title);
+      const employer = cleanText(j.employer);
+      const jArea = cleanText(j.area);
+      const jSrc = cleanText(j.source);
+      const desc = cleanText(j.desc || j.description || "");
+      if (area && jArea !== area) return false;
+      if (source && jSrc !== source) return false;
+      if (kind && j.kind !== kind) return false;
+      if (fit && j.fit !== fit) return false;
+      if (q && !`${title} ${employer} ${jArea} ${desc} ${jSrc}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (sort === "fit") return fitRank(a.fit) - fitRank(b.fit);
+      if (sort === "deadline") return String(a.deadline || "9999").localeCompare(String(b.deadline || "9999"));
+      return String(b.posted || "").localeCompare(String(a.posted || ""));
+    });
+    return list;
+  }
+
+  function render() {
+    const list = filteredJobs();
+    $("statTotal").textContent = list.length;
+    $("statA").textContent = list.filter(j => j.fit === "A").length;
+    $("statSources").textContent = sources.filter(s => s.active).length || new Set(liveJobs.map(j => cleanText(j.source))).size;
+    $("resultText").textContent = `Näytetään ${list.length} ilmoitusta (yhteensä ${allJobs().length}).`;
+
+    $("jobsList").innerHTML = list.length
+      ? list.map(j => {
+          const title = cleanText(j.title);
+          const employer = cleanText(j.employer);
+          const area = cleanText(j.area);
+          const source = cleanText(j.source);
+          const desc = cleanText(j.desc || j.description || "");
+          return `
+            <article class="job">
+              <div class="jobtop">
+                <div>
+                  <h3>${esc(title)}</h3>
+                  <div class="employer">${esc(employer)} · ${esc(area)}</div>
+                </div>
+                <div class="badges">
+                  <span class="pill ${fitCls(j.fit)}">${esc(j.fit || "C")}</span>
+                  <span class="pill ${j.isCustom ? "user" : "live"}">${esc(j.isCustom ? "Oma" : (source || "Live"))}</span>
+                </div>
+              </div>
+              <div class="meta">
+                <span class="pill">${esc(j.kind || "Muu")}</span>
+                <span class="pill">${esc(j.stage || "LK4–LK5")}</span>
+              </div>
+              <p>${esc(desc)}</p>
+              <div class="jobfoot">
+                <span>Julkaistu: <b>${fmtDate(j.posted)}</b> · Päättyy: <b>${fmtDate(j.deadline)}</b></span>
+                <div class="job-actions">
+                  <button type="button" class="secondary sm" data-detail="${esc(j.id)}">Tiedot</button>
+                  <a class="btn sm" href="${safeUrl(j.url)}" target="_blank" rel="noopener noreferrer">Avaa ilmoitus</a>
+                  ${j.isCustom ? `<button type="button" class="danger" data-del="${esc(j.id)}">Poista</button>` : ""}
+                </div>
+              </div>
+            </article>`;
+        }).join("")
+      : '<div class="job">Ei ilmoituksia valituilla suodattimilla.</div>';
+  }
+
+  function renderSources() {
+    const active = sources.filter(s => s.active);
+    $("sourceGrid").innerHTML = active.map(s => `
+      <div class="source">
+        <b>${esc(cleanText(s.name))}</b>
+        <small>${esc(cleanText(s.area))} · ${esc(s.feed_type)}</small>
+        <a href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer">Avaa sivusto →</a>
+      </div>`).join("");
+  }
+
+  function openDetail(id) {
+    const j = allJobs().find(x => x.id === id);
+    if (!j) return;
+    $("detailTitle").textContent = cleanText(j.title);
+    $("detailEmployer").textContent = `${cleanText(j.employer)} · ${cleanText(j.area)}`;
+    $("detailBody").innerHTML = `
+      <p><b>Luokka:</b> ${esc(j.fit)} · <b>Vaihe:</b> ${esc(j.stage || "LK4–LK5")}</p>
+      <p><b>Julkaistu:</b> ${fmtDate(j.posted)} · <b>Päättyy:</b> ${fmtDate(j.deadline)}</p>
+      <p>${esc(cleanText(j.desc || j.description || ""))}</p>`;
+    $("detailFoot").innerHTML = `
+      <button type="button" class="secondary" data-close="detailModal">Sulje</button>
+      <a class="btn" href="${safeUrl(j.url)}" target="_blank" rel="noopener noreferrer">Siirry ilmoitukseen</a>`;
+    $("detailModal").classList.add("open");
+  }
+
+  async function init() {
+    try {
+      const [jRes, sRes] = await Promise.all([
+        fetch("./jobs.json", { cache: "no-store" }),
+        fetch("./sources.json", { cache: "no-store" }).catch(() => null),
+      ]);
+      if (!jRes.ok) throw new Error(`HTTP ${jRes.status}`);
+      const jData = await jRes.json();
+      liveJobs = Array.isArray(jData) ? jData : (Array.isArray(jData.jobs) ? jData.jobs : []);
+      if (sRes && sRes.ok) {
+        const sData = await sRes.json();
+        sources = Array.isArray(sData.sources) ? sData.sources : [];
+      }
+      const updated = jData.updated_at ? new Date(jData.updated_at).toLocaleString("fi-FI") : "tuntematon";
+      const errCount = Array.isArray(jData.source_errors) ? jData.source_errors.length : 0;
+      $("statusNotice").innerHTML = `<b>Live-data käytössä:</b> ${liveJobs.length} ilmoitusta (päivitetty ${esc(updated)}${errCount ? `, virheitä: ${errCount}` : ""}).`;
+    } catch (e) {
+      $("statusNotice").classList.add("warn");
+      $("statusNotice").innerHTML = `<b>Virhe ladattaessa jobs.json:</b> ${esc(e.message)}.`;
+    }
+    populateFilters();
+    renderSources();
+    render();
+  }
+
+  ["q", "area", "source", "kind", "fit", "sort"].forEach(id => {
+    $(id).addEventListener(id === "q" ? "input" : "change", render);
+  });
+  $("applyBtn").addEventListener("click", render);
+  $("resetBtn").addEventListener("click", () => {
+    ["q", "area", "source", "kind", "fit"].forEach(id => { $(id).value = ""; });
+    render();
+  });
+  $("jobsList").addEventListener("click", e => {
+    const det = e.target.closest("[data-detail]");
+    if (det) openDetail(det.dataset.detail);
+    const del = e.target.closest("[data-del]");
+    if (del) {
+      customJobs = customJobs.filter(j => j.id !== del.dataset.del);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customJobs));
+      populateFilters();
+      render();
+    }
+  });
+  $("openAddBtn").addEventListener("click", () => $("addModal").classList.add("open"));
+  document.addEventListener("click", e => {
+    const c = e.target.closest("[data-close]");
+    if (c) $(c.dataset.close).classList.remove("open");
+  });
+  $("addForm").addEventListener("submit", e => {
+    e.preventDefault();
+    customJobs.unshift({
+      id: "custom_" + Date.now(),
+      title: $("newTitle").value.trim(),
+      employer: $("newEmployer").value.trim(),
+      area: $("newArea").value.trim(),
+      kind: $("newKind").value,
+      stage: "LK4–LK5",
+      fit: $("newFit").value,
+      posted: new Date().toISOString().slice(0, 10),
+      deadline: $("newDeadline").value,
+      url: $("newUrl").value.trim(),
+      desc: $("newDesc").value.trim(),
+      source: "oma",
+      isCustom: true,
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(customJobs));
+    e.target.reset();
+    $("addModal").classList.remove("open");
+    populateFilters();
+    render();
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>
