@@ -120,6 +120,18 @@ def fetch_url(url: str, timeout: int = 20) -> str:
         return raw.decode(encoding, errors="replace")
 
 
+def _parse_fi_date(raw: Any, fallback: str) -> str:
+    val = str(raw or "").strip()
+    if not val:
+        return fallback
+    parts = val.split(".")
+    if len(parts) == 3:
+        d, m, y = parts
+        if len(y) == 4:
+            return f"{y}-{m.zfill(2)}-{d.zfill(2)}"
+    return val[:10]
+
+
 def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any]]:
     root = ET.fromstring(xml_text)
     items: list[dict[str, Any]] = []
@@ -157,6 +169,8 @@ def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any
             }
         )
     return items
+
+
 def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, Any]]:
     payload = json.loads(body)
     items_raw = payload.get("items", []) if isinstance(payload, dict) else []
@@ -211,6 +225,73 @@ def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, A
     return results
 
 
+def parse_kuntarekry_json_items(body: str, source: dict[str, Any]) -> list[dict[str, Any]]:
+    payload = json.loads(body)
+    rows = payload.get("jobs", []) if isinstance(payload, dict) else []
+    if not isinstance(rows, list):
+        rows = []
+
+    today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
+    results: list[dict[str, Any]] = []
+
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+
+        title = str(row.get("title") or row.get("name") or "").strip()
+        employer = str(
+            row.get("organisation")
+            or row.get("organisation_title")
+            or source.get("name")
+            or ""
+        ).strip()
+        region = str(row.get("region") or "").strip()
+        profession = str(row.get("profession") or "").strip()
+        desc = str(row.get("description") or "").strip()
+
+        raw_url = str(row.get("url") or "").strip()
+        if raw_url.startswith("/"):
+            link = f"https://kuntarekry.fi{raw_url}"
+        else:
+            link = raw_url or str(source.get("url") or "")
+
+        posted = _parse_fi_date(row.get("publication_date_start"), today)
+        deadline = _parse_fi_date(row.get("publication_end"), default_deadline)
+
+        context_text = f"{desc} {employer} {region} {profession}"
+        if not title or not is_relevant_medical_job(title, context_text):
+            continue
+
+        combined = f"{title} {context_text}"
+        digest = hashlib.sha1(
+            f"kuntarekry|{row.get('id', '')}|{title}|{employer}".encode("utf-8")
+        ).hexdigest()[:12]
+
+        emp_low = employer.lower()
+        source_id = "hel" if "helsingin kaupunki" in emp_low or "helsinki" in emp_low else source["id"]
+
+        results.append(
+            {
+                "id": f"src_{digest}",
+                "title": title,
+                "employer": employer or source.get("name", "Kuntarekry"),
+                "source": source_id,
+                "area": region or detect_area(combined),
+                "kind": detect_kind(combined),
+                "stage": detect_stage(combined),
+                "fit": classify_fit(title, context_text),
+                "posted": posted,
+                "deadline": deadline,
+                "url": link,
+                "desc": (desc or f"{employer} – {region}".strip(" –"))[:400],
+                "isCustom": False,
+                "isLive": True,
+            }
+        )
+    return results
+
+
 def load_existing_jobs() -> list[dict[str, Any]]:
     if not JOBS_PATH.exists():
         return []
@@ -239,6 +320,8 @@ def main() -> None:
             body = fetch_url(feed_url)
             if src.get("feed_type") == "oracle_ce":
                 collected.extend(parse_oracle_ce_items(body, src))
+            elif src.get("feed_type") == "kuntarekry_json":
+                collected.extend(parse_kuntarekry_json_items(body, src))
             elif src.get("feed_type") == "json":
                 payload = json.loads(body)
                 rows = payload if isinstance(payload, list) else payload.get("items", [])
