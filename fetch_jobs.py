@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import email.utils
 import hashlib
 import json
 import re
@@ -32,6 +33,45 @@ AREAS = [
     ("Pohjois-Karjala", ["pohjois-karjala", "joensuu", "siun sote", "siunsote"]),
     ("Päijät-Häme", ["päijät-häme", "lahti", "paijatha"]),
     ("Satakunta", ["satakunta", "pori", "satakunnan hyvinvointialue"]),
+]
+
+EXCLUDE_KEYWORDS = [
+    "kätilö",
+    "sairaanhoitaja",
+    "lähihoitaja",
+    "terveydenhoitaja",
+    "bioanalyytikko",
+    "röntgenhoitaja",
+    "fysioterapeutti",
+    "farmaseutti",
+    "proviisori",
+    "osastonsihteeri",
+    "laitoshuoltaja",
+    "välinehuoltaja",
+    "ylilääkäri",
+    "erikoislääkäri",
+    "osastonylilääkäri",
+    "apulaisylilääkäri",
+    "hammaslääkäri",
+    "eläinlääkäri",
+    "johtajaylilääkäri",
+]
+
+DOCTOR_KANDI_KEYWORDS = [
+    "kandi",
+    "amanuenssi",
+    "lk4",
+    "lk5",
+    "yliopisto-opiskelija",
+    "lääketieteen opiskelija",
+    "lääketieteen lisensiaatti",
+    "erikoistuva lääkäri",
+    "erikoislääkäri",
+    "osastonlääkäri",
+    "apulaisylilääkäri",
+    "ylilääkäri",
+    "terveyskeskuslääkäri",
+    "lääkäri",
 ]
 
 
@@ -81,64 +121,52 @@ def classify_fit(title: str, desc: str) -> str:
     return "C"
 
 
-EXCLUDE_KEYWORDS = [
-    "kätilö",
-    "sairaanhoitaja",
-    "lähihoitaja",
-    "terveydenhoitaja",
-    "bioanalyytikko",
-    "röntgenhoitaja",
-    "fysioterapeutti",
-    "farmaseutti",
-    "proviisori",
-    "osastonsihteeri",
-    "laitoshuoltaja",
-    "välinehuoltaja",
-    "ylilääkäri",
-    "erikoislääkäri",
-    "osastonylilääkäri",
-    "apulaisylilääkäri",
-    "johtajaylilääkäri",
-    "eläinlääkäri",
-    "hammaslääkäri",
-]
-
-DOCTOR_KANDI_KEYWORDS = [
-    "kandi",
-    "amanuenssi",
-    "lk4",
-    "lk5",
-    "yliopisto-opiskelija",
-    "lääketieteen opiskelija",
-    "lääketieteen lisensiaatti",
-    "erikoistuva lääkäri",
-    "erikoislääkäri",
-    "osastonlääkäri",
-    "apulaisylilääkäri",
-    "ylilääkäri",
-    "terveyskeskuslääkäri",
-    "lääkäri",
-]
-
-
 def is_relevant_medical_job(title: str, desc: str = "") -> bool:
     title_low = (title or "").lower()
-
     if any(bad in title_low for bad in EXCLUDE_KEYWORDS):
         return False
-
     return any(good in title_low for good in DOCTOR_KANDI_KEYWORDS)
 
 
 def fetch_url(url: str, timeout: int = 20) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "KandiJobsFinlandBot/0.2 (+https://github.com)"},
+        headers={"User-Agent": "KandiJobsFinlandBot/0.3 (+https://github.com)"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
         encoding = resp.headers.get_content_charset() or "utf-8"
         return raw.decode(encoding, errors="replace")
+
+
+def fetch_tyomarkkinatori_page(
+    feed_url: str,
+    query: str = "lääkäri",
+    page_number: int = 0,
+    page_size: int = 30,
+    timeout: int = 20,
+) -> dict[str, Any]:
+    payload = {
+        "query": query,
+        "filters": {},
+        "paging": {"pageNumber": page_number, "pageSize": page_size},
+        "sorting": "LATEST",
+    }
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        feed_url,
+        data=data,
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "KandiJobsFinlandBot/0.3 (+https://github.com)",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        encoding = resp.headers.get_content_charset() or "utf-8"
+        return json.loads(raw.decode(encoding, errors="replace"))
 
 
 def _parse_fi_date(raw: Any, fallback: str) -> str:
@@ -153,10 +181,22 @@ def _parse_fi_date(raw: Any, fallback: str) -> str:
     return val[:10]
 
 
+def _parse_rss_date(raw: str | None, fallback: str) -> str:
+    val = (raw or "").strip()
+    if not val:
+        return fallback
+    try:
+        parsed = email.utils.parsedate_to_datetime(val)
+        return parsed.date().isoformat()
+    except Exception:
+        return val[:10] if len(val) >= 10 else fallback
+
+
 def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any]]:
     root = ET.fromstring(xml_text)
     items: list[dict[str, Any]] = []
     today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
 
     for item in root.findall(".//item"):
         title = (item.findtext("title") or "").strip()
@@ -164,6 +204,7 @@ def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any
         desc_raw = item.findtext("description") or ""
         desc = re.sub(r"<[^>]+>", " ", desc_raw)
         desc = re.sub(r"\s+", " ", desc).strip()
+        posted = _parse_rss_date(item.findtext("pubDate"), today)
 
         if not title or not is_relevant_medical_job(title, desc):
             continue
@@ -181,8 +222,8 @@ def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any
                 "kind": detect_kind(combined),
                 "stage": detect_stage(combined),
                 "fit": classify_fit(title, desc),
-                "posted": today,
-                "deadline": (dt.date.today() + dt.timedelta(days=30)).isoformat(),
+                "posted": posted,
+                "deadline": default_deadline,
                 "url": link,
                 "desc": desc[:400] or "Haettu syötteestä. Tarkista tarkemmat ehdot alkuperäisestä ilmoituksesta.",
                 "isCustom": False,
@@ -196,6 +237,7 @@ def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, A
     payload = json.loads(body)
     items_raw = payload.get("items", []) if isinstance(payload, dict) else []
     today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
     results: list[dict[str, Any]] = []
 
     for block in items_raw:
@@ -236,7 +278,7 @@ def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, A
                     "stage": detect_stage(combined),
                     "fit": classify_fit(title, desc),
                     "posted": posted or today,
-                    "deadline": (dt.date.today() + dt.timedelta(days=30)).isoformat(),
+                    "deadline": default_deadline,
                     "url": url,
                     "desc": desc[:400],
                     "isCustom": False,
@@ -272,10 +314,7 @@ def parse_kuntarekry_json_items(body: str, source: dict[str, Any]) -> list[dict[
         desc = str(row.get("description") or "").strip()
 
         raw_url = str(row.get("url") or "").strip()
-        if raw_url.startswith("/"):
-            link = f"https://kuntarekry.fi{raw_url}"
-        else:
-            link = raw_url or str(source.get("url") or "")
+        link = f"https://kuntarekry.fi{raw_url}" if raw_url.startswith("/") else (raw_url or str(source.get("url") or ""))
 
         posted = _parse_fi_date(row.get("publication_date_start"), today)
         deadline = _parse_fi_date(row.get("publication_end"), default_deadline)
@@ -313,6 +352,75 @@ def parse_kuntarekry_json_items(body: str, source: dict[str, Any]) -> list[dict[
     return results
 
 
+def parse_tyomarkkinatori_items(payload: dict[str, Any], source: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = payload.get("content", []) if isinstance(payload, dict) else []
+    if not isinstance(rows, list):
+        rows = []
+
+    today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
+    results: list[dict[str, Any]] = []
+
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+
+        job_id = str(row.get("id") or "").strip()
+        title = str(row.get("title") or row.get("jobTitle") or "").strip()
+
+        employer_obj = row.get("employer")
+        if isinstance(employer_obj, dict):
+            employer = str(employer_obj.get("name") or "").strip()
+        else:
+            employer = str(employer_obj or row.get("businessName") or source.get("name") or "").strip()
+
+        desc_raw = str(row.get("description") or row.get("snippet") or row.get("lead") or "").strip()
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", desc_raw)).strip()
+
+        area_raw = ""
+        locs = row.get("locations") or row.get("municipalities") or []
+        if isinstance(locs, list) and locs:
+            first = locs[0]
+            if isinstance(first, dict):
+                area_raw = str(first.get("name") or first.get("region") or "").strip()
+            else:
+                area_raw = str(first).strip()
+
+        context_text = f"{desc} {employer} {area_raw}"
+        if not title or not is_relevant_medical_job(title, context_text):
+            continue
+
+        link = (
+            str(row.get("url") or row.get("applyUrl") or "").strip()
+            or (f"https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/{job_id}" if job_id else str(source.get("url") or ""))
+        )
+        posted = str(row.get("publishedAt") or row.get("publicationDate") or today)[:10]
+        deadline = str(row.get("applicationEndDate") or row.get("lastApplicationDate") or default_deadline)[:10]
+
+        combined = f"{title} {context_text}"
+        digest = hashlib.sha1(f"tmt|{job_id}|{title}|{employer}".encode("utf-8")).hexdigest()[:12]
+
+        results.append(
+            {
+                "id": f"src_{digest}",
+                "title": title,
+                "employer": employer or source.get("name", "Työmarkkinatori"),
+                "source": source["id"],
+                "area": area_raw or detect_area(combined),
+                "kind": detect_kind(combined),
+                "stage": detect_stage(combined),
+                "fit": classify_fit(title, context_text),
+                "posted": posted or today,
+                "deadline": deadline or default_deadline,
+                "url": link,
+                "desc": desc[:400],
+                "isCustom": False,
+                "isLive": True,
+            }
+        )
+    return results
+
+
 def load_existing_jobs() -> list[dict[str, Any]]:
     if not JOBS_PATH.exists():
         return []
@@ -338,12 +446,33 @@ def main() -> None:
         if not feed_url:
             continue
         try:
-            body = fetch_url(feed_url)
-            if src.get("feed_type") == "oracle_ce":
+            feed_type = src.get("feed_type")
+            if feed_type == "tyomarkkinatori_post":
+                queries = src.get("queries")
+                if not isinstance(queries, list) or not queries:
+                    queries = [str(src.get("query") or "lääkäri")]
+                max_pages = int(src.get("max_pages") or 8)
+                page_size = int(src.get("page_size") or 30)
+                for q in queries:
+                    for page in range(max_pages):
+                        payload = fetch_tyomarkkinatori_page(
+                            feed_url,
+                            query=str(q),
+                            page_number=page,
+                            page_size=page_size,
+                        )
+                        collected.extend(parse_tyomarkkinatori_items(payload, src))
+                        last_page = payload.get("lastPage")
+                        if isinstance(last_page, int) and page >= last_page:
+                            break
+            elif feed_type == "oracle_ce":
+                body = fetch_url(feed_url)
                 collected.extend(parse_oracle_ce_items(body, src))
-            elif src.get("feed_type") == "kuntarekry_json":
+            elif feed_type == "kuntarekry_json":
+                body = fetch_url(feed_url)
                 collected.extend(parse_kuntarekry_json_items(body, src))
-            elif src.get("feed_type") == "json":
+            elif feed_type == "json":
+                body = fetch_url(feed_url)
                 payload = json.loads(body)
                 rows = payload if isinstance(payload, list) else payload.get("items", [])
                 for row in rows:
@@ -372,11 +501,12 @@ def main() -> None:
                         }
                     )
             else:
+                body = fetch_url(feed_url)
                 collected.extend(parse_rss_items(body, src))
         except Exception as exc:
             errors.append(f"{src['id']}: {exc}")
 
-    # Deduplikointi ja vanhentuneiden ilmoitusten siivous
+    # Deduplikointi (id + otsikko/työnantaja) ja vanhentuneiden ilmoitusten siivous
     by_id: dict[str, dict[str, Any]] = {}
     for job in kept_custom + collected:
         deadline = str(job.get("deadline") or "")
@@ -384,10 +514,25 @@ def main() -> None:
             continue
         by_id[job["id"]] = job
 
+    seen_keys: set[tuple[str, str]] = set()
+    final_jobs: list[dict[str, Any]] = []
+    for job in by_id.values():
+        if job.get("isCustom"):
+            final_jobs.append(job)
+            continue
+        key = (
+            str(job.get("title") or "").strip().lower(),
+            str(job.get("employer") or "").strip().lower(),
+        )
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        final_jobs.append(job)
+
     output = {
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "source_errors": errors,
-        "jobs": list(by_id.values()),
+        "jobs": final_jobs,
     }
     JOBS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Tallennettu {len(output['jobs'])} ilmoitusta -> {JOBS_PATH.name} (virheitä: {len(errors)})")
