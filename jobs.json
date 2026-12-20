@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-20T22:27:38.946901+00:00",
+  "updated_at": "2026-12-20T23:09:45.626163+00:00",
   "source_errors": [],
   "jobs": [
+    {
+      "id": "src_d242e1ce29a5",
+      "title": "Ylihammaslääkäri Suusairauksien yksikkö",
+      "employer": "HUS Helsingin yliopistollinen sairaala",
+      "source": "hus",
+      "area": "Uusimaa",
+      "kind": "Lääkärin sijaisuus",
+      "stage": "LK4–LK5",
+      "fit": "C",
+      "posted": "2026-12-06",
+      "deadline": "2027-01-19",
+      "url": "https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/job/16400",
+      "desc": "HELSINKI UUSIMAA, UUSIMAA, Suomi",
+      "isCustom": false,
+      "isLive": true
+    },
     {
       "id": "src_7a0bc625c57a",
       "title": "Erikoistuva lääkäri Korva-, nenä- ja kurkkutaudit",
@@ -15,6 +31,22 @@
       "deadline": "2027-01-19",
       "url": "https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/job/16919",
       "desc": "HELSINKI UUSIMAA, UUSIMAA, Suomi",
+      "isCustom": false,
+      "isLive": true
+    },
+    {
+      "id": "src_874356839a51",
+      "title": "Kunnaneläinlääkäri",
+      "employer": "Haapajärven kaupunki",
+      "source": "kuntarekry_all",
+      "area": "Pohjois-Pohjanmaa",
+      "kind": "Lääkärin sijaisuus",
+      "stage": "LK4–LK5",
+      "fit": "C",
+      "posted": "2026-12-17",
+      "deadline": "31.12.2026",
+      "url": "https://kuntarekry.fi/fi/tyopaikat/kunnanelainlaakari-haa-04-2-26/",
+      "desc": "Haapajärven kaupungin ympäristöpalveluissa on haettavana kunnaneläinlääkärin vakituinen, 50 %:n…",
       "isCustom": false,
       "isLive": true
     },
@@ -51,8 +83,8 @@
       "isLive": true
     },
     {
-      "id": "src_6dd414e9cbef",
-      "title": "{'fi': 'Lääkärin sijaisuus LK5 VAKEn terveysasemilla kesä 2028'}",
+      "id": "src_898c2eb70656",
+      "title": "Lääkärin sijaisuus LK5 VAKEn terveysasemilla kesä 2028",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Uusimaa",
@@ -67,8 +99,8 @@
       "isLive": true
     },
     {
-      "id": "src_0c555c27066d",
-      "title": "{'fi': 'Lastenpäivystyslääkäri, Julkiset palvelut, Pori'}",
+      "id": "src_fda63ccffe1f",
+      "title": "Lastenpäivystyslääkäri, Julkiset palvelut, Pori",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Satakunta",
@@ -83,8 +115,8 @@
       "isLive": true
     },
     {
-      "id": "src_8c00b829e2e8",
-      "title": "{'fi': 'Varalääkäri, Julkiset palvelut, Länsi-Suomi'}",
+      "id": "src_cbdc3992503a",
+      "title": "Varalääkäri, Julkiset palvelut, Länsi-Suomi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -99,8 +131,8 @@
       "isLive": true
     },
     {
-      "id": "src_daf98f751c3a",
-      "title": "{'fi': 'Päivystyslääkäri, Julkiset palvelut, Uusikaupunki ja Loimaa'}",
+      "id": "src_4269838703d6",
+      "title": "Päivystyslääkäri, Julkiset palvelut, Uusikaupunki ja Loimaa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -115,8 +147,8 @@
       "isLive": true
     },
     {
-      "id": "src_7d97c50bf320",
-      "title": "{'fi': 'Aluelääkäri, Julkiset palvelut, Satakunta'}",
+      "id": "src_0dc2ea32f489",
+      "title": "Aluelääkäri, Julkiset palvelut, Satakunta",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Satakunta",
@@ -131,8 +163,8 @@
       "isLive": true
     },
     {
-      "id": "src_078e41a4ddea",
-      "title": "{'fi': 'Yleislääkäri kiirevastaanotolle, Julkiset palvelut, Rauma'}",
+      "id": "src_01f1884d856a",
+      "title": "Yleislääkäri kiirevastaanotolle, Julkiset palvelut, Rauma",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -147,8 +179,8 @@
       "isLive": true
     },
     {
-      "id": "src_6da1a3429610",
-      "title": "{'fi': 'Päivystyslääkäri, Julkiset palvelut, Pori'}",
+      "id": "src_bfcd65514ef1",
+      "title": "Päivystyslääkäri, Julkiset palvelut, Pori",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Satakunta",
@@ -163,8 +195,8 @@
       "isLive": true
     },
     {
-      "id": "src_4a05428b9eea",
-      "title": "{'fi': 'Lääkäri, Tuusulan sote-keskus, 9,5kk'}",
+      "id": "src_5a64ef8d96f4",
+      "title": "Lääkäri, Tuusulan sote-keskus, 9,5kk",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -179,8 +211,8 @@
       "isLive": true
     },
     {
-      "id": "src_05c9294f3ef4",
-      "title": "{'fi': 'Terveyskeskuslääkärin etätyö, Rovaniemi'}",
+      "id": "src_35b5b850b9e6",
+      "title": "Terveyskeskuslääkärin etätyö, Rovaniemi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Lappi",
@@ -195,8 +227,8 @@
       "isLive": true
     },
     {
-      "id": "src_e32fd2dfbfa0",
-      "title": "{'fi': 'Terveyskeskuslääkäri, Länsimäen terveysasema'}",
+      "id": "src_4a5f6f69d84b",
+      "title": "Terveyskeskuslääkäri, Länsimäen terveysasema",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -211,8 +243,8 @@
       "isLive": true
     },
     {
-      "id": "src_ee158f8caaf4",
-      "title": "{'fi': 'Päivystävä lääkäri Varkauden päivystykseen'}",
+      "id": "src_fe25b5dcde4e",
+      "title": "Päivystävä lääkäri Varkauden päivystykseen",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -227,8 +259,8 @@
       "isLive": true
     },
     {
-      "id": "src_c2c7cf069cea",
-      "title": "{'fi': 'Osastonlääkäri, Julkiset palvelut, Lohja'}",
+      "id": "src_0967a63c3ae1",
+      "title": "Osastonlääkäri, Julkiset palvelut, Lohja",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -243,8 +275,8 @@
       "isLive": true
     },
     {
-      "id": "src_905c6a554448",
-      "title": "{'fi': 'Lääkäri lasten ja nuorten perustason mielenterveys- ja päihdepalveluihin'}",
+      "id": "src_a41f0e706cb2",
+      "title": "Lääkäri lasten ja nuorten perustason mielenterveys- ja päihdepalveluihin",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -259,8 +291,8 @@
       "isLive": true
     },
     {
-      "id": "src_b78b1caba58b",
-      "title": "{'sv': 'Läkare (2), geriatri, Vasa', 'fi': 'Lääkäri (2), geriatria, Vaasa'}",
+      "id": "src_08df50bc9feb",
+      "title": "Lääkäri (2), geriatria, Vaasa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjanmaa",
@@ -275,8 +307,8 @@
       "isLive": true
     },
     {
-      "id": "src_3fc18d4a4958",
-      "title": "{'fi': 'Työterveyslääkäri, Iisalmi'}",
+      "id": "src_db28d4b0a902",
+      "title": "Työterveyslääkäri, Iisalmi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -291,8 +323,8 @@
       "isLive": true
     },
     {
-      "id": "src_5c597c5f3e32",
-      "title": "{'fi': 'Osastonlääkäri, perusterveydenhuolto, Rovaniemi'}",
+      "id": "src_d5d2a53e5d4b",
+      "title": "Osastonlääkäri, perusterveydenhuolto, Rovaniemi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Lappi",
@@ -307,8 +339,8 @@
       "isLive": true
     },
     {
-      "id": "src_7d04e9b82165",
-      "title": "{'fi': 'Lääkäri, palliatiivinen keskus'}",
+      "id": "src_de7e9c421a10",
+      "title": "Lääkäri, palliatiivinen keskus",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -323,8 +355,8 @@
       "isLive": true
     },
     {
-      "id": "src_4ceff55672c2",
-      "title": "{'fi': 'Terveyskeskuslääkäri, Koulu- ja opiskeluterveydenhuolto, Espoo'}",
+      "id": "src_7f8ac59692d8",
+      "title": "Terveyskeskuslääkäri, Koulu- ja opiskeluterveydenhuolto, Espoo",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Uusimaa",
@@ -339,8 +371,8 @@
       "isLive": true
     },
     {
-      "id": "src_90c1f15b3d25",
-      "title": "{'fi': 'Yleislääkäri YTHS:n Espoon Otaniemen palvelupisteeseen'}",
+      "id": "src_1fc06a27f44d",
+      "title": "Yleislääkäri YTHS:n Espoon Otaniemen palvelupisteeseen",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Uusimaa",
@@ -355,8 +387,8 @@
       "isLive": true
     },
     {
-      "id": "src_7d877239653d",
-      "title": "{'fi': 'Terveyskeskuslääkäri, Koulu- ja opiskeluterveydenhuolto'}",
+      "id": "src_9cf4d8ca9f2d",
+      "title": "Terveyskeskuslääkäri, Koulu- ja opiskeluterveydenhuolto",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjois-Pohjanmaa",
@@ -371,8 +403,8 @@
       "isLive": true
     },
     {
-      "id": "src_701c52744352",
-      "title": "{'sv': 'Avdelningsläkare, ÅUCS allmänmedicinska avdelning, Pemar', 'fi': 'Osastonlääkäri, Tyks Yleislääketieteen osasto, Paimio'}",
+      "id": "src_db19a26f4d3b",
+      "title": "Osastonlääkäri, Tyks Yleislääketieteen osasto, Paimio",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -387,8 +419,8 @@
       "isLive": true
     },
     {
-      "id": "src_5450663c2ffc",
-      "title": "{'fi': 'Lääkäri: Digisotekeskus id10280'}",
+      "id": "src_466254637920",
+      "title": "Lääkäri: Digisotekeskus id10280",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -403,8 +435,8 @@
       "isLive": true
     },
     {
-      "id": "src_2bc8e4ad1dca",
-      "title": "{'sv': 'Läkare, läkar- och rehabiliteringstjänster för barn och unga (Östra Nylands välfärdsområde)', 'fi': 'Lääkäri, lasten ja nuorten lääkäri- ja kuntoutuspalvelut (Itä-Uudenmaan hyvinvointialue)'}",
+      "id": "src_4fe7706e139e",
+      "title": "Lääkäri, lasten ja nuorten lääkäri- ja kuntoutuspalvelut (Itä-Uudenmaan hyvinvointialue)",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -419,8 +451,8 @@
       "isLive": true
     },
     {
-      "id": "src_839a97fb8bc8",
-      "title": "{'fi': 'Lääkäri ammatilliseen kuntoutukseen'}",
+      "id": "src_f33dd2f1cd91",
+      "title": "Lääkäri ammatilliseen kuntoutukseen",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -435,8 +467,8 @@
       "isLive": true
     },
     {
-      "id": "src_e11b1e72f04a",
-      "title": "{'fi': 'Tiimivastaava Matinkylän ja Kirkkonummen lääkärikeskuksiin'}",
+      "id": "src_ff5a37599f46",
+      "title": "Tiimivastaava Matinkylän ja Kirkkonummen lääkärikeskuksiin",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -451,8 +483,8 @@
       "isLive": true
     },
     {
-      "id": "src_754eac227a73",
-      "title": "{'fi': 'Lääkäri'}",
+      "id": "src_dbb17e206e9b",
+      "title": "Lääkäri",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -467,8 +499,24 @@
       "isLive": true
     },
     {
-      "id": "src_514588c99960",
-      "title": "{'fi': 'Ikääntyneiden omalääkäri, Julkiset palvelut, Pohjois-Savo'}",
+      "id": "src_e5ff0fe12659",
+      "title": "Siipikarjan Terveydenhuoltoeläinlääkäri",
+      "employer": "Työmarkkinatori (koko Suomi)",
+      "source": "tyomarkkinatori",
+      "area": "Muu Suomi",
+      "kind": "Lääkärin sijaisuus",
+      "stage": "LK4–LK5",
+      "fit": "C",
+      "posted": "2026-12-20",
+      "deadline": "2027-01-19",
+      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/1a86695c-668d-45ad-9a80-d7d00cb065b9",
+      "desc": "",
+      "isCustom": false,
+      "isLive": true
+    },
+    {
+      "id": "src_0c8caf92075d",
+      "title": "Ikääntyneiden omalääkäri, Julkiset palvelut, Pohjois-Savo",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjois-Savo",
@@ -483,8 +531,8 @@
       "isLive": true
     },
     {
-      "id": "src_541e4d205da7",
-      "title": "{'fi': 'Työterveyshuollosta kiinnostunut lääkäri, Helsinki Pitäjänmäki ja Kaari'}",
+      "id": "src_6637c07b6d8e",
+      "title": "Työterveyshuollosta kiinnostunut lääkäri, Helsinki Pitäjänmäki ja Kaari",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Uusimaa",
@@ -499,8 +547,8 @@
       "isLive": true
     },
     {
-      "id": "src_94a3bcd7f8d6",
-      "title": "{'fi': 'Lääkäri, Mäntsälän sote-keskus'}",
+      "id": "src_908decc81ac4",
+      "title": "Lääkäri, Mäntsälän sote-keskus",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -515,8 +563,8 @@
       "isLive": true
     },
     {
-      "id": "src_364d7cdedd18",
-      "title": "{'fi': 'Yleislääkäri YTHS:n Kuopion palvelupisteeseen'}",
+      "id": "src_eaa1bcdf2b0e",
+      "title": "Yleislääkäri YTHS:n Kuopion palvelupisteeseen",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjois-Savo",
@@ -531,8 +579,24 @@
       "isLive": true
     },
     {
-      "id": "src_c4b4a0813ae3",
-      "title": "{'fi': 'Työterveyslääkäri, Helsinki Kaari'}",
+      "id": "src_9301b9addd23",
+      "title": "Hammaslääkäri, Niinisalon terveysasema 11.1.–16.12.2027",
+      "employer": "Työmarkkinatori (koko Suomi)",
+      "source": "tyomarkkinatori",
+      "area": "Muu Suomi",
+      "kind": "Lääkärin sijaisuus",
+      "stage": "LK4–LK5",
+      "fit": "C",
+      "posted": "2026-12-20",
+      "deadline": "2027-01-19",
+      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/c0f3d4e3-e7f5-49be-8ef9-d02669a78002",
+      "desc": "",
+      "isCustom": false,
+      "isLive": true
+    },
+    {
+      "id": "src_0258560237c2",
+      "title": "Työterveyslääkäri, Helsinki Kaari",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Uusimaa",
@@ -547,8 +611,8 @@
       "isLive": true
     },
     {
-      "id": "src_46fb5f18ffaf",
-      "title": "{'fi': 'Työterveyslääkäri, Vantaa Myyrmäki'}",
+      "id": "src_1b8b62315a53",
+      "title": "Työterveyslääkäri, Vantaa Myyrmäki",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Uusimaa",
@@ -563,8 +627,8 @@
       "isLive": true
     },
     {
-      "id": "src_bc69b1e579c9",
-      "title": "{'fi': 'Yleislääkäri, Julkiset palvelut, Lohjan päivystysosasto'}",
+      "id": "src_2d515e46ac05",
+      "title": "Yleislääkäri, Julkiset palvelut, Lohjan päivystysosasto",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -579,8 +643,8 @@
       "isLive": true
     },
     {
-      "id": "src_c5364e4a5694",
-      "title": "{'fi': 'Yleislääkäri päivystykseen, Julkiset palvelut, Pietarsaari'}",
+      "id": "src_e47c35ed83f0",
+      "title": "Yleislääkäri päivystykseen, Julkiset palvelut, Pietarsaari",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -595,8 +659,8 @@
       "isLive": true
     },
     {
-      "id": "src_0f04fd406e17",
-      "title": "{'fi': 'Lääkäriksi asumispalveluihin (hybrid) - Etelä-Karjala'}",
+      "id": "src_8f235d570963",
+      "title": "Lääkäriksi asumispalveluihin (hybrid) - Etelä-Karjala",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Etelä-Karjala",
@@ -611,8 +675,8 @@
       "isLive": true
     },
     {
-      "id": "src_fc2e257caf58",
-      "title": "{'fi': 'Lääkäri turvaluokiteltuun kohteeseen'}",
+      "id": "src_adede7665dd9",
+      "title": "Lääkäri turvaluokiteltuun kohteeseen",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -627,8 +691,8 @@
       "isLive": true
     },
     {
-      "id": "src_0a75efaffe4c",
-      "title": "{'fi': 'Osastonlääkäri, geriatrinen osasto, Valkeakoski'}",
+      "id": "src_3aa6c0282ec2",
+      "title": "Osastonlääkäri, geriatrinen osasto, Valkeakoski",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -643,8 +707,8 @@
       "isLive": true
     },
     {
-      "id": "src_b342ed4a827e",
-      "title": "{'fi': 'Yleislääkäri ja työterveyslääkäri, Levi'}",
+      "id": "src_faf4d9f1b765",
+      "title": "Yleislääkäri ja työterveyslääkäri, Levi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -659,8 +723,8 @@
       "isLive": true
     },
     {
-      "id": "src_ce07c5762f2f",
-      "title": "{'fi': 'Tapaturmatoiminnasta vastaava lääkäri, Levi'}",
+      "id": "src_c168d8b4b05e",
+      "title": "Tapaturmatoiminnasta vastaava lääkäri, Levi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -675,8 +739,8 @@
       "isLive": true
     },
     {
-      "id": "src_631c212e178c",
-      "title": "{'fi': 'Erikoistuva lääkäri Korva-, nenä- ja kurkkutaudit'}",
+      "id": "src_0fefbff1c78c",
+      "title": "Erikoistuva lääkäri Korva-, nenä- ja kurkkutaudit",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -691,8 +755,8 @@
       "isLive": true
     },
     {
-      "id": "src_a7687ebbdeee",
-      "title": "{'fi': 'Osastonlääkäri Diagnostiikkakeskus Radiologia'}",
+      "id": "src_0c8af6dc3856",
+      "title": "Osastonlääkäri Diagnostiikkakeskus Radiologia",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -707,8 +771,8 @@
       "isLive": true
     },
     {
-      "id": "src_175d6a50cfe1",
-      "title": "{'fi': 'Terveyskeskuslääkäri, Sodankylä'}",
+      "id": "src_d5ecd34eb4f0",
+      "title": "Terveyskeskuslääkäri, Sodankylä",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -723,8 +787,24 @@
       "isLive": true
     },
     {
-      "id": "src_dd8871d2526d",
-      "title": "{'fi': 'Lääkäri, terveysasema Kymenlaakson hyvinvointialue'}",
+      "id": "src_b28758c0e66a",
+      "title": "Valvontaeläinlääkäri, osa-aikainen (50%)",
+      "employer": "Työmarkkinatori (koko Suomi)",
+      "source": "tyomarkkinatori",
+      "area": "Muu Suomi",
+      "kind": "Lääkärin sijaisuus",
+      "stage": "LK4–LK5",
+      "fit": "C",
+      "posted": "2026-12-20",
+      "deadline": "2027-01-19",
+      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/4a43d2f8-75d2-42e0-9458-61cfd85bdf2a",
+      "desc": "",
+      "isCustom": false,
+      "isLive": true
+    },
+    {
+      "id": "src_e7d16df2624d",
+      "title": "Lääkäri, terveysasema Kymenlaakson hyvinvointialue",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Kymenlaakso",
@@ -739,56 +819,8 @@
       "isLive": true
     },
     {
-      "id": "src_cf6eea9dbb37",
-      "title": "{'fi': 'Osa-aikainen lääkäri Helsinkiin'}",
-      "employer": "Työmarkkinatori (koko Suomi)",
-      "source": "tyomarkkinatori",
-      "area": "Uusimaa",
-      "kind": "Lääkärin sijaisuus",
-      "stage": "LK4–LK5",
-      "fit": "C",
-      "posted": "2026-12-20",
-      "deadline": "2027-01-19",
-      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/45f89840-4b07-4f47-8b7d-2e38bdc0f1f5",
-      "desc": "",
-      "isCustom": false,
-      "isLive": true
-    },
-    {
-      "id": "src_8b3e370681dc",
-      "title": "{'fi': 'Lääkärin sijaisuudet & keikkatyö, Uusimaa'}",
-      "employer": "Työmarkkinatori (koko Suomi)",
-      "source": "tyomarkkinatori",
-      "area": "Uusimaa",
-      "kind": "Lääkärin sijaisuus",
-      "stage": "LK4–LK5",
-      "fit": "C",
-      "posted": "2026-12-20",
-      "deadline": "2027-01-19",
-      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/4323adb1-92e9-49f6-a256-f6f12da1fa7b",
-      "desc": "",
-      "isCustom": false,
-      "isLive": true
-    },
-    {
-      "id": "src_d939a933ef1f",
-      "title": "{'fi': 'Lääkärin sijaisuudet & keikkatyö, Pirkanmaa'}",
-      "employer": "Työmarkkinatori (koko Suomi)",
-      "source": "tyomarkkinatori",
-      "area": "Pirkanmaa",
-      "kind": "Lääkärin sijaisuus",
-      "stage": "LK4–LK5",
-      "fit": "C",
-      "posted": "2026-12-20",
-      "deadline": "2027-01-19",
-      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/d4610ec9-e9c6-4308-b73e-f31a7694a497",
-      "desc": "",
-      "isCustom": false,
-      "isLive": true
-    },
-    {
-      "id": "src_0947ac108d57",
-      "title": "{'fi': 'Yleislääkäri kiirevastaanotoille (ilta ja viikonloppu), Julkiset Palvelut, Pirkanmaa'}",
+      "id": "src_185cfcfe0b49",
+      "title": "Yleislääkäri kiirevastaanotoille (ilta ja viikonloppu), Julkiset Palvelut, Pirkanmaa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pirkanmaa",
@@ -803,8 +835,8 @@
       "isLive": true
     },
     {
-      "id": "src_fbef84a55b22",
-      "title": "{'fi': 'Yleislääkäri, Julkiset palvelut, Imatra'}",
+      "id": "src_a90c49a0117f",
+      "title": "Yleislääkäri, Julkiset palvelut, Imatra",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -819,8 +851,8 @@
       "isLive": true
     },
     {
-      "id": "src_2e936914fa89",
-      "title": "{'fi': 'Varalääkäri, Julkiset palvelut, Pirkanmaa'}",
+      "id": "src_8c8a437b9625",
+      "title": "Varalääkäri, Julkiset palvelut, Pirkanmaa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pirkanmaa",
@@ -835,8 +867,8 @@
       "isLive": true
     },
     {
-      "id": "src_be9d824bc1d3",
-      "title": "{'fi': 'Terveyskeskuslääkäri, Ranua'}",
+      "id": "src_0a833c6cf308",
+      "title": "Terveyskeskuslääkäri, Ranua",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -851,8 +883,8 @@
       "isLive": true
     },
     {
-      "id": "src_d2e061249753",
-      "title": "{'fi': 'Neljä (4) terveyskeskuslääkärin virkaa (2 Kokkolassa, 1 Lestijokilaaksossa ja 1 Perhonjokilaaksossa)'}",
+      "id": "src_7f409b76126a",
+      "title": "Neljä (4) terveyskeskuslääkärin virkaa (2 Kokkolassa, 1 Lestijokilaaksossa ja 1 Perhonjokilaaksossa)",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Keski-Pohjanmaa",
@@ -867,8 +899,8 @@
       "isLive": true
     },
     {
-      "id": "src_c485f57124c3",
-      "title": "{'fi': 'Vastaava lääkäri Vaasan Mehiläisen lääkärikeskukseen'}",
+      "id": "src_b20225666ab4",
+      "title": "Vastaava lääkäri Vaasan Mehiläisen lääkärikeskukseen",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjanmaa",
@@ -883,8 +915,8 @@
       "isLive": true
     },
     {
-      "id": "src_49abea8a0b9f",
-      "title": "{'fi': 'Ikääntyneiden omalääkäri (etäpainotus), Julkiset palvelut, Etelä-Savo'}",
+      "id": "src_d92a174a3494",
+      "title": "Ikääntyneiden omalääkäri (etäpainotus), Julkiset palvelut, Etelä-Savo",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Etelä-Savo",
@@ -899,8 +931,8 @@
       "isLive": true
     },
     {
-      "id": "src_ad7cb6b3c6f0",
-      "title": "{'fi': 'Ikääntyneiden omalääkäri, Julkiset palvelut, Etelä-Savo'}",
+      "id": "src_d3626e2282af",
+      "title": "Ikääntyneiden omalääkäri, Julkiset palvelut, Etelä-Savo",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Etelä-Savo",
@@ -915,8 +947,24 @@
       "isLive": true
     },
     {
-      "id": "src_978a58e3f388",
-      "title": "{'fi': 'Opiskeluterveydenhuollon yleislääkäri'}",
+      "id": "src_559946ae50e1",
+      "title": "Terveyskeskushammaslääkäri, suun terveydenhuolto, Karstula",
+      "employer": "Työmarkkinatori (koko Suomi)",
+      "source": "tyomarkkinatori",
+      "area": "Muu Suomi",
+      "kind": "Lääkärin sijaisuus",
+      "stage": "LK4–LK5",
+      "fit": "C",
+      "posted": "2026-12-20",
+      "deadline": "2027-01-19",
+      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/65789410-fee3-4548-a6bd-4409cd5e768a",
+      "desc": "",
+      "isCustom": false,
+      "isLive": true
+    },
+    {
+      "id": "src_ed5a7ecfe06d",
+      "title": "Opiskeluterveydenhuollon yleislääkäri",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -931,8 +979,8 @@
       "isLive": true
     },
     {
-      "id": "src_76602d631a43",
-      "title": "{'fi': 'Lääkäriksi Sata-alueen sote-keskuksiin!'}",
+      "id": "src_3d256647155a",
+      "title": "Lääkäriksi Sata-alueen sote-keskuksiin!",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -947,8 +995,8 @@
       "isLive": true
     },
     {
-      "id": "src_77ac15e86a9b",
-      "title": "{'fi': 'Vastaava työterveyslääkäri, Mehiläinen Tampere'}",
+      "id": "src_d1cedda1c023",
+      "title": "Vastaava työterveyslääkäri, Mehiläinen Tampere",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pirkanmaa",
@@ -963,8 +1011,8 @@
       "isLive": true
     },
     {
-      "id": "src_45c0347b8aee",
-      "title": "{'fi': 'Liikuntalääketieteeseen erikoistuva lääkäri'}",
+      "id": "src_c329c21884c7",
+      "title": "Liikuntalääketieteeseen erikoistuva lääkäri",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -979,8 +1027,8 @@
       "isLive": true
     },
     {
-      "id": "src_5102996ff840",
-      "title": "{'fi': 'LK5 lääketieteen kandidaattien kesärekry 2027 jatkohaku'}",
+      "id": "src_f1297f4de40f",
+      "title": "LK5 lääketieteen kandidaattien kesärekry 2027 jatkohaku",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -995,8 +1043,8 @@
       "isLive": true
     },
     {
-      "id": "src_65bf0ded7647",
-      "title": "{'fi': 'Työterveyslääkäri, Kuusamo'}",
+      "id": "src_5395df980369",
+      "title": "Työterveyslääkäri, Kuusamo",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1011,8 +1059,8 @@
       "isLive": true
     },
     {
-      "id": "src_c15c822c5c2c",
-      "title": "{'fi': 'Työterveyslääkäri, Vaasa'}",
+      "id": "src_4eea73fd3998",
+      "title": "Työterveyslääkäri, Vaasa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjanmaa",
@@ -1027,8 +1075,8 @@
       "isLive": true
     },
     {
-      "id": "src_9decae70dd7b",
-      "title": "{'fi': 'Työterveyslääkäri, Jalasjärvi'}",
+      "id": "src_7e4b250fa14b",
+      "title": "Työterveyslääkäri, Jalasjärvi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1043,8 +1091,8 @@
       "isLive": true
     },
     {
-      "id": "src_e3a88b39121e",
-      "title": "{'fi': 'Työterveyslääkäri, Jyväskylä'}",
+      "id": "src_bcedc76a2d9a",
+      "title": "Työterveyslääkäri, Jyväskylä",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Keski-Suomi",
@@ -1059,8 +1107,8 @@
       "isLive": true
     },
     {
-      "id": "src_1d427961180a",
-      "title": "{'fi': 'Amanuenssi LK3 sairaalapalveluissa'}",
+      "id": "src_954bc37fc77f",
+      "title": "Amanuenssi LK3 sairaalapalveluissa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1075,8 +1123,8 @@
       "isLive": true
     },
     {
-      "id": "src_0c0865bb26a8",
-      "title": "{'fi': 'Lääkärin sijaisuus LK4/LK5 sairaalapalveluissa'}",
+      "id": "src_6fbd18f85395",
+      "title": "Lääkärin sijaisuus LK4/LK5 sairaalapalveluissa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1091,8 +1139,8 @@
       "isLive": true
     },
     {
-      "id": "src_a760e77355a1",
-      "title": "{'fi': 'Erikoistuva lääkäri, kuntoutuspoliklinikka, Lapin keskussairaala, Rovaniemi'}",
+      "id": "src_19f0d443b500",
+      "title": "Erikoistuva lääkäri, kuntoutuspoliklinikka, Lapin keskussairaala, Rovaniemi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Lappi",
@@ -1107,8 +1155,8 @@
       "isLive": true
     },
     {
-      "id": "src_03c1526a343e",
-      "title": "{'fi': 'Amanuenssi (EU/ETA- maiden ulkopuolella valmistunut lääkäri)'}",
+      "id": "src_6e05eb916d03",
+      "title": "Amanuenssi (EU/ETA- maiden ulkopuolella valmistunut lääkäri)",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1123,8 +1171,8 @@
       "isLive": true
     },
     {
-      "id": "src_1a7bb389ad45",
-      "title": "{'fi': 'Yleislääkäri, kiirevastaanotto - Kirkkonummi, Länsi-Uusimaa'}",
+      "id": "src_8910dda43ca5",
+      "title": "Yleislääkäri, kiirevastaanotto - Kirkkonummi, Länsi-Uusimaa",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Uusimaa",
@@ -1139,8 +1187,8 @@
       "isLive": true
     },
     {
-      "id": "src_73dc988b5ed8",
-      "title": "{'fi': 'Vastaava lääkäri, Kajaani ja Raahe'}",
+      "id": "src_05298f0165c8",
+      "title": "Vastaava lääkäri, Kajaani ja Raahe",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Kainuu",
@@ -1155,8 +1203,8 @@
       "isLive": true
     },
     {
-      "id": "src_597708923fe5",
-      "title": "{'fi': 'Amanuenssi sairaalapalveluissa EU/ETA alueen ulkopuolelta valmistunut'}",
+      "id": "src_5bc5eaf997e1",
+      "title": "Amanuenssi sairaalapalveluissa EU/ETA alueen ulkopuolelta valmistunut",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1171,8 +1219,8 @@
       "isLive": true
     },
     {
-      "id": "src_ada350d2ba7c",
-      "title": "{'fi': 'Yleislääkäri, Seinäjoki'}",
+      "id": "src_0ca0efec22d4",
+      "title": "Yleislääkäri, Seinäjoki",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Etelä-Pohjanmaa",
@@ -1187,8 +1235,8 @@
       "isLive": true
     },
     {
-      "id": "src_ebab42670437",
-      "title": "{'fi': 'Työterveyslääkäri, Närpiö', 'sv': 'Företagshälsovårdsläkare, Närpes'}",
+      "id": "src_1b537033a5f9",
+      "title": "Työterveyslääkäri, Närpiö",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1203,8 +1251,8 @@
       "isLive": true
     },
     {
-      "id": "src_92a83257e63d",
-      "title": "{'fi': 'Työterveyslääkäri, Kurikka'}",
+      "id": "src_f51c48554525",
+      "title": "Työterveyslääkäri, Kurikka",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1219,8 +1267,8 @@
       "isLive": true
     },
     {
-      "id": "src_b8c15fd558bc",
-      "title": "{'fi': 'Työterveyslääkäri'}",
+      "id": "src_a37d8818462b",
+      "title": "Työterveyslääkäri",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1235,8 +1283,8 @@
       "isLive": true
     },
     {
-      "id": "src_44b855cb25ba",
-      "title": "{'fi': 'Työterveyslääkäri, Kauhajoki'}",
+      "id": "src_f6a0a57eafb3",
+      "title": "Työterveyslääkäri, Kauhajoki",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1251,8 +1299,8 @@
       "isLive": true
     },
     {
-      "id": "src_83ef31d0765f",
-      "title": "{'fi': 'Työterveyslääkäri, Alajärvi'}",
+      "id": "src_604e9e64d836",
+      "title": "Työterveyslääkäri, Alajärvi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1267,8 +1315,8 @@
       "isLive": true
     },
     {
-      "id": "src_a9ebd7ae586c",
-      "title": "{'fi': 'Työterveyslääkäri, Seinäjoki'}",
+      "id": "src_1d83b0e47b7f",
+      "title": "Työterveyslääkäri, Seinäjoki",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Etelä-Pohjanmaa",
@@ -1283,8 +1331,8 @@
       "isLive": true
     },
     {
-      "id": "src_b01cf8dae186",
-      "title": "{'fi': 'kestopigmentoija, kosmetologi, hieroja, lääkäri, kynsiteknikko'}",
+      "id": "src_8bbbf93d75d5",
+      "title": "kestopigmentoija, kosmetologi, hieroja, lääkäri, kynsiteknikko",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1299,8 +1347,24 @@
       "isLive": true
     },
     {
-      "id": "src_bbebc99ab1fa",
-      "title": "{'fi': 'Amanuenssi, EU- tai ETA-valtioiden ulkopuolella koulutettu lääkäri'}",
+      "id": "src_a915b5a9c762",
+      "title": "Hammaslääkäri - avoin hakemus",
+      "employer": "Työmarkkinatori (koko Suomi)",
+      "source": "tyomarkkinatori",
+      "area": "Muu Suomi",
+      "kind": "Lääkärin sijaisuus",
+      "stage": "LK4–LK5",
+      "fit": "C",
+      "posted": "2026-12-20",
+      "deadline": "2027-01-19",
+      "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/9e41661c-ca70-4e01-ba29-8e0b059edfcb",
+      "desc": "",
+      "isCustom": false,
+      "isLive": true
+    },
+    {
+      "id": "src_aca699cd1502",
+      "title": "Amanuenssi, EU- tai ETA-valtioiden ulkopuolella koulutettu lääkäri",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjois-Pohjanmaa",
@@ -1315,8 +1379,8 @@
       "isLive": true
     },
     {
-      "id": "src_e30308813a61",
-      "title": "{'fi': 'Amanuenssi, Lapin keskussairaala/ Länsi-Pohjan sairaala, Rovaniemi/Kemi'}",
+      "id": "src_16f4192c65ff",
+      "title": "Amanuenssi, Lapin keskussairaala/ Länsi-Pohjan sairaala, Rovaniemi/Kemi",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Lappi",
@@ -1331,8 +1395,8 @@
       "isLive": true
     },
     {
-      "id": "src_05d794aeda59",
-      "title": "{'fi': 'Lääketieteen amanuenssi: kesä 2027, Pohjois-Karjala id10271'}",
+      "id": "src_9bec7585e72a",
+      "title": "Lääketieteen amanuenssi: kesä 2027, Pohjois-Karjala id10271",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjois-Karjala",
@@ -1347,8 +1411,8 @@
       "isLive": true
     },
     {
-      "id": "src_df8937cf7af5",
-      "title": "{'fi': 'Hammaslääketieteen kandi, käytännön harjoittelu'}",
+      "id": "src_9403fd869eca",
+      "title": "Hammaslääketieteen kandi, käytännön harjoittelu",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Muu Suomi",
@@ -1363,8 +1427,8 @@
       "isLive": true
     },
     {
-      "id": "src_89e32804ed1b",
-      "title": "{'fi': 'Kesätyö 2027: hammaslääketieteen käytännön syventävät ja 4. vuoden kandit, Pohjois-Karjala; määräaikainen id10233'}",
+      "id": "src_460a251b424b",
+      "title": "Kesätyö 2027: hammaslääketieteen käytännön syventävät ja 4. vuoden kandit, Pohjois-Karjala; määräaikainen id10233",
       "employer": "Työmarkkinatori (koko Suomi)",
       "source": "tyomarkkinatori",
       "area": "Pohjois-Karjala",
