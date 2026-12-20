@@ -86,6 +86,8 @@ EXCLUDE_KEYWORDS = [
     "osastonylilääkäri",
     "apulaisylilääkäri",
     "johtajaylilääkäri",
+    "eläinlääkäri",
+    "hammaslääkäri",
 ]
 
 DOCTOR_KANDI_KEYWORDS = [
