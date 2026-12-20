@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.1",
+  "sources": [
+    { "id": "hus", "name": "HUS Helsingin yliopistollinen sairaala", "area": "Uusimaa", "sector": "erityis", "url": "https://www.hus.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "hel", "name": "Helsingin kaupunki", "area": "Uusimaa", "sector": "kaupunki", "url": "https://www.hel.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "lakeus", "name": "Pohjois-Pohjanmaan hyvinvointialue (Pohteen)", "area": "Pohjois-Pohjanmaa", "sector": "hyva", "url": "https://pohde.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "pirha", "name": "Pirkanmaan hyvinvointialue", "area": "Pirkanmaa", "sector": "hyva", "url": "https://www.pirha.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "varha", "name": "Varsinais-Suomen hyvinvointialue", "area": "Varsinais-Suomi", "sector": "hyva", "url": "https://www.varha.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "pshyvinvointialue", "name": "Pohjois-Savon hyvinvointialue", "area": "Pohjois-Savo", "sector": "hyva", "url": "https://pshyvinvointialue.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "luvn", "name": "Länsi-Uudenmaan hyvinvointialue", "area": "Uusimaa", "sector": "hyva", "url": "https://www.luvn.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "keusote", "name": "Keski-Uudenmaan hyvinvointialue (Keusote)", "area": "Uusimaa", "sector": "hyva", "url": "https://www.keusote.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "vake", "name": "Vantaan ja Keravan hyvinvointialue", "area": "Uusimaa", "sector": "hyva", "url": "https://vakehyva.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "itauusimaa", "name": "Itä-Uudenmaan hyvinvointialue", "area": "Uusimaa", "sector": "hyva", "url": "https://www.itauusimaa.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "ekhva", "name": "Etelä-Karjalan hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://www.ekhva.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "etelasavo", "name": "Etelä-Savon hyvinvointialue (Eloisa)", "area": "Muu Suomi", "sector": "hyva", "url": "https://etelasavonha.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "hyvaep", "name": "Etelä-Pohjanmaan hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://www.hyvaep.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "siunsote", "name": "Pohjois-Karjalan hyvinvointialue (Siun sote)", "area": "Muu Suomi", "sector": "hyva", "url": "https://www.siunsote.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "hyvaks", "name": "Keski-Suomen hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://www.hyvaks.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "kainuu", "name": "Kainuun hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://hyvinvointialue.kainuu.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "omahame", "name": "Kanta-Hämeen hyvinvointialue (Oma Häme)", "area": "Muu Suomi", "sector": "hyva", "url": "https://omahame.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "soite", "name": "Keski-Pohjanmaan hyvinvointialue (Soite)", "area": "Muu Suomi", "sector": "hyva", "url": "https://soite.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "lapha", "name": "Lapin hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://lapha.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "paijatha", "name": "Päijät-Hämeen hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://paijatha.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "satakunnan", "name": "Satakunnan hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://www.satakunnanhyvinvointialue.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "ovph", "name": "Pohjanmaan hyvinvointialue", "area": "Muu Suomi", "sector": "hyva", "url": "https://www.ovph.fi", "feed_url": "", "feed_type": "html_or_rss", "active": true },
+    { "id": "varha_ahvenanmaa_huom", "name": "Ålands hälso- och sjukvård (huom. erillisstatus)", "area": "Muu Suomi", "sector": "erityis", "url": "https://www.ahs.ax", "feed_url": "", "feed_type": "html_or_rss", "active": false }
+  ]
+}
