@@ -499,4 +499,63 @@ def main() -> None:
                     desc = _extract_localized_text(row.get("desc") or row.get("description"))
                     if not title or not is_relevant_medical_job(title, desc):
                         continue
-                    link = str(row.get("
+                    link = str(row.get("url", src.get("url", ""))).strip()
+                    digest = hashlib.sha1(f"{src['id']}|{title}|{link}".encode("utf-8")).hexdigest()[:12]
+                    collected.append(
+                        {
+                            "id": f"src_{digest}",
+                            "title": title,
+                            "employer": _extract_localized_text(row.get("employer") or src.get("name")),
+                            "source": src["id"],
+                            "area": _extract_localized_text(row.get("area")) or detect_area(f"{title} {desc}"),
+                            "kind": row.get("kind") or detect_kind(f"{title} {desc}"),
+                            "stage": row.get("stage") or detect_stage(f"{title} {desc}"),
+                            "fit": row.get("fit") or classify_fit(title, desc),
+                            "posted": str(row.get("posted") or today),
+                            "deadline": str(row.get("deadline") or (dt.date.today() + dt.timedelta(days=30)).isoformat()),
+                            "url": link,
+                            "desc": desc[:400],
+                            "isCustom": False,
+                            "isLive": True,
+                        }
+                    )
+            else:
+                body = fetch_url(feed_url)
+                collected.extend(parse_rss_items(body, src))
+        except Exception as exc:
+            errors.append(f"{src['id']}: {exc}")
+
+    # Deduplikointi (id + otsikko/työnantaja) ja vanhentuneiden ilmoitusten siivous
+    by_id: dict[str, dict[str, Any]] = {}
+    for job in kept_custom + collected:
+        deadline = str(job.get("deadline") or "")
+        if deadline and deadline < today and not job.get("isCustom"):
+            continue
+        by_id[job["id"]] = job
+
+    seen_keys: set[tuple[str, str]] = set()
+    final_jobs: list[dict[str, Any]] = []
+    for job in by_id.values():
+        if job.get("isCustom"):
+            final_jobs.append(job)
+            continue
+        key = (
+            str(job.get("title") or "").strip().lower(),
+            str(job.get("employer") or "").strip().lower(),
+        )
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        final_jobs.append(job)
+
+    output = {
+        "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "source_errors": errors,
+        "jobs": final_jobs,
+    }
+    JOBS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Tallennettu {len(output['jobs'])} ilmoitusta -> {JOBS_PATH.name} (virheitä: {len(errors)})")
+
+
+if __name__ == "__main__":
+    main()
