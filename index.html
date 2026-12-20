@@ -1,772 +1,504 @@
-<!doctype html>
-<html lang="fi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kandi Jobs Finland</title>
-<style>
-:root {
-  --ink: #172b3a;
-  --muted: #60717d;
-  --line: #dce5e9;
-  --bg: #f4f7f8;
-  --blue: #126b78;
-  --blue-hover: #0e5661;
-  --blue2: #e8f4f5;
-  --hero: #103d4a;
-  --green: #24744d;
-  --green-bg: #e5f4eb;
-  --amber: #946000;
-  --amber-bg: #fff2d8;
-  --red: #a43b3b;
-  --red-bg: #fae9e9;
-  --shadow-sm: 0 2px 6px rgba(16, 61, 74, 0.04);
-  --shadow-md: 0 12px 32px rgba(16, 61, 74, 0.14);
-}
+from __future__ import annotations
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; overflow-x: hidden; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
+import ast
+import datetime as dt
+import email.utils
+import hashlib
+import json
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
 
-header {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-  padding: 18px max(20px, calc((100vw - 1180px) / 2));
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.brand-wrap { min-width: 220px; }
-.brand { font-size: 23px; font-weight: 800; letter-spacing: -.5px; line-height: 1.1; }
-.brand span { color: var(--blue); }
-.tagline { color: var(--muted); margin-top: 3px; font-size: 14px; }
-.header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+ROOT = Path(__file__).resolve().parent
+SOURCES_PATH = ROOT / "sources.json"
+JOBS_PATH = ROOT / "jobs.json"
 
-main {
-  max-width: 1180px;
-  margin: 24px auto;
-  padding: 0 20px;
-}
+AREAS = [
+    ("Uusimaa", ["uusimaa", "helsinki", "espoo", "vantaa", "kerava", "hus", "vake", "keusote", "länsi-uusimaa", "keski-uusimaa", "itä-uusimaa"]),
+    ("Varsinais-Suomi", ["varsinais-suomi", "turku", "varha"]),
+    ("Pirkanmaa", ["pirkanmaa", "tampere", "pirha"]),
+    ("Pohjois-Pohjanmaa", ["pohjois-pohjanmaa", "oulu", "pohde"]),
+    ("Pohjois-Savo", ["pohjois-savo", "kuopio", "pshyvinvointialue"]),
+    ("Etelä-Karjala", ["etelä-karjala", "lappeenranta", "ekhva"]),
+    ("Etelä-Pohjanmaa", ["etelä-pohjanmaa", "seinäjoki", "hyvaep"]),
+    ("Etelä-Savo", ["etelä-savo", "mikkeli", "etelä-savon hyvinvointialue"]),
+    ("Kainuu", ["kainuu", "kajaani", "kainuun hyvinvointialue"]),
+    ("Kanta-Häme", ["kanta-häme", "hämeenlinna", "omahame"]),
+    ("Keski-Pohjanmaa", ["keski-pohjanmaa", "kokkola", "soite"]),
+    ("Keski-Suomi", ["keski-suomi", "jyväskylä", "hyvaks"]),
+    ("Kymenlaakso", ["kymenlaakso", "kotka", "kouvola", "kymenhva"]),
+    ("Lappi", ["lappi", "rovaniemi", "lapha"]),
+    ("Pohjanmaa", ["pohjanmaa", "vaasa", "österbotten", "pohjanmaan hyvinvointialue"]),
+    ("Pohjois-Karjala", ["pohjois-karjala", "joensuu", "siun sote", "siunsote"]),
+    ("Päijät-Häme", ["päijät-häme", "lahti", "paijatha"]),
+    ("Satakunta", ["satakunta", "pori", "satakunnan hyvinvointialue"]),
+]
 
-.hero {
-  background: var(--hero);
-  color: #fff;
-  border-radius: 18px;
-  padding: 28px 30px;
-  margin-bottom: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.hero h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
-.hero p { margin: 0; color: #d9e8eb; max-width: 700px; }
-.hero-badge {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.22);
-  color: #eef7f8;
-  padding: 8px 14px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
+EXCLUDE_KEYWORDS = [
+    "kätilö",
+    "sairaanhoitaja",
+    "lähihoitaja",
+    "terveydenhoitaja",
+    "bioanalyytikko",
+    "röntgenhoitaja",
+    "fysioterapeutti",
+    "farmaseutti",
+    "proviisori",
+    "osastonsihteeri",
+    "laitoshuoltaja",
+    "välinehuoltaja",
+    "ylilääkäri",
+    "erikoislääkäri",
+    "osastonylilääkäri",
+    "apulaisylilääkäri",
+    "hammaslääkäri",
+    "eläinlääkäri",
+    "johtajaylilääkäri",
+]
 
-.notice {
-  background: #e8f4f5;
-  border: 1px solid #b7d7dc;
-  color: #103d4a;
-  padding: 12px 15px;
-  border-radius: 10px;
-  margin: 14px 0 20px;
-  font-size: 14px;
-}
-.notice.warn {
-  background: #fff7e6;
-  border-color: #efd9a5;
-  color: #6d4c08;
-}
+DOCTOR_KANDI_KEYWORDS = [
+    "kandi",
+    "amanuenssi",
+    "lk4",
+    "lk5",
+    "yliopisto-opiskelija",
+    "lääketieteen opiskelija",
+    "lääketieteen lisensiaatti",
+    "erikoistuva lääkäri",
+    "erikoislääkäri",
+    "osastonlääkäri",
+    "apulaisylilääkäri",
+    "ylilääkäri",
+    "terveyskeskuslääkäri",
+    "lääkäri",
+]
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(140px, 1fr));
-  gap: 12px;
-  margin: 18px 0 22px;
-}
-.stat {
-  background: #fff;
-  border: 1px solid var(--line);
-  padding: 14px 16px;
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-}
-.stat b { display: block; font-size: 22px; line-height: 1.2; color: var(--ink); }
-.stat b.accent-green { color: var(--green); }
-.stat b.accent-blue { color: var(--blue); }
-.stat small { color: var(--muted); font-size: 13px; }
 
-.layout {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 18px;
-  align-items: start;
-}
+def _extract_localized_text(val: Any) -> str:
+    if isinstance(val, dict):
+        for lang in ("fi", "sv", "en"):
+            txt = val.get(lang)
+            if isinstance(txt, str) and txt.strip():
+                return txt.strip()
+        for txt in val.values():
+            if isinstance(txt, str) and txt.strip():
+                return txt.strip()
+        return ""
 
-.panel, .job {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
-}
-.panel {
-  padding: 18px;
-  position: sticky;
-  top: 16px;
-}
-.panel h2 { font-size: 17px; margin: 0 0 12px; }
+    text = str(val or "").strip()
+    if text.startswith("{") and text.endswith("}"):
+        try:
+            parsed = ast.literal_eval(text)
+            if isinstance(parsed, dict):
+                return _extract_localized_text(parsed)
+        except Exception:
+            pass
+    return text
 
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 650;
-  margin: 12px 0 5px;
-  color: var(--ink);
-}
-input, select, textarea {
-  width: 100%;
-  padding: 9px 11px;
-  border: 1px solid #cbd7dc;
-  border-radius: 9px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  transition: border-color .15s, box-shadow .15s;
-}
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(18, 107, 120, 0.14);
-}
-textarea { resize: vertical; min-height: 82px; }
 
-button, .btn {
-  border: 0;
-  border-radius: 9px;
-  background: var(--blue);
-  color: #fff;
-  padding: 10px 14px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-decoration: none;
-  transition: background .15s, transform .08s;
-}
-button:hover, .btn:hover { background: var(--blue-hover); }
-button.secondary, .btn.secondary { background: #edf3f5; color: var(--ink); }
-button.secondary:hover, .btn.secondary:hover { background: #dfe9ec; }
-button.danger { background: var(--red-bg); color: var(--red); padding: 7px 10px; font-size: 13px; }
-button.sm, .btn.sm { padding: 7px 11px; font-size: 13px; }
+def detect_area(text: str) -> str:
+    low = text.lower()
+    for area, keywords in AREAS:
+        if any(k in low for k in keywords):
+            return area
+    return "Muu Suomi"
 
-.filter-actions { display: flex; gap: 8px; margin-top: 16px; }
-.filter-actions button { flex: 1; }
 
-.results-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0 0 12px;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.results-head h2 { font-size: 19px; margin: 0; }
-.results-controls select { width: auto; min-width: 190px; padding: 7px 10px; font-size: 13px; }
+def detect_kind(text: str) -> str:
+    low = text.lower()
+    if "amanuens" in low:
+        return "Amanuenssuuri"
+    if "tutkimus" in low or "väitös" in low or "kohortti" in low:
+        return "Tutkimus"
+    if "osasto" in low:
+        return "Osastotyö"
+    if "lääkäri" in low or "sijai" in low or "kandi" in low:
+        return "Lääkärin sijaisuus"
+    return "Muu"
 
-.job {
-  padding: 18px;
-  margin-bottom: 12px;
-  transition: border-color .15s, box-shadow .15s;
-}
-.job:hover {
-  border-color: #b7ccd3;
-  box-shadow: 0 6px 18px rgba(16, 61, 74, 0.07);
-}
-.jobtop { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.job h3 { margin: 0; font-size: 17px; line-height: 1.3; }
-.employer { color: var(--muted); margin-top: 3px; font-size: 14px; }
-.badges-right { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.meta { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: #eef3f5;
-  color: #435762;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.pill.a { background: var(--green-bg); color: var(--green); }
-.pill.b { background: var(--amber-bg); color: var(--amber); }
-.pill.c { background: var(--red-bg); color: var(--red); }
-.pill.live { background: #e8f4f5; color: var(--blue); border: 1px solid #c6dfe3; }
-.pill.user { background: #ede9fe; color: #5b21b6; }
+def detect_stage(text: str) -> str:
+    low = text.lower()
+    if "lk3" in low or "lk 3" in low:
+        return "LK3–LK4"
+    if "lk5" in low or "lk 5" in low or "erikoistuva" in low or "laillistettu" in low:
+        return "LK5+"
+    return "LK4–LK5"
 
-.job p { margin: 8px 0; color: #435762; font-size: 14.5px; }
-.jobfoot {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  border-top: 1px solid #edf1f3;
-  padding-top: 12px;
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.job-dates { display: flex; gap: 14px; flex-wrap: wrap; }
-.job-dates span b { color: var(--ink); font-weight: 650; }
-.job-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.empty {
-  padding: 36px 24px;
-  text-align: center;
-  background: #fff;
-  border: 1px dashed #b9c9cf;
-  border-radius: 14px;
-  color: var(--muted);
-}
+def classify_fit(title: str, desc: str) -> str:
+    title_low = (title or "").lower()
+    text = f"{title} {desc}".lower()
+    strong_a = ["lk4", "lk5", "amanuens", "lääketieteen kandidaatti", "kandidaatin"]
+    maybe_b = ["kandi", "lääketieteen opiskelija", "sijainen", "kesätyö", "tutkimusavustaja"]
+    reject_c = ["erikoislääkäri", "ylilääkäri", "osastonylilääkäri", "vakituinen virka"]
 
-.sources {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.sources h2 { font-size: 20px; margin: 0 0 12px; }
-.sourcegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.source {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 13px 14px;
-}
-.source b { display: block; font-size: 14.5px; }
-.source small { color: var(--muted); font-size: 12.5px; display: block; margin: 2px 0 8px; }
-.source a { font-size: 12px; color: var(--blue); text-decoration: none; font-weight: 600; }
+    if any(k in title_low for k in reject_c) and not any(k in title_low for k in strong_a):
+        return "C"
+    if any(k in text for k in strong_a):
+        return "A"
+    if any(k in text for k in maybe_b):
+        return "B"
+    return "C"
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(16, 40, 52, 0.52);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  z-index: 1000;
-}
-.modal-backdrop.open { display: flex; }
-.modal {
-  background: #fff;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 620px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--line);
-}
-.modal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--line);
-}
-.modal-head h2 { margin: 0; font-size: 20px; }
-.modal-close {
-  background: #edf3f5;
-  color: var(--ink);
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 18px;
-}
-.modal-body { padding: 18px 20px; }
-.modal-foot {
-  padding: 14px 20px 18px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 12px 14px;
-  margin: 14px 0;
-  font-size: 13.5px;
-}
-.detail-grid small { display: block; color: var(--muted); font-size: 12px; }
 
-footer {
-  max-width: 1180px;
-  margin: 34px auto;
-  padding: 0 20px 36px;
-  color: var(--muted);
-  font-size: 13px;
-}
+def is_relevant_medical_job(title: str, desc: str = "") -> bool:
+    title_low = (title or "").lower()
+    if any(bad in title_low for bad in EXCLUDE_KEYWORDS):
+        return False
+    return any(good in title_low for good in DOCTOR_KANDI_KEYWORDS)
 
-@media (max-width: 900px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .sourcegrid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; }
-  .panel { position: static; }
-}
-@media (max-width: 520px) {
-  .sourcegrid, .form-grid-2, .detail-grid { grid-template-columns: 1fr; }
-  .jobtop { flex-direction: column; }
-}
-</style>
-</head>
-<body>
 
-<header>
-  <div class="brand-wrap">
-    <div class="brand">Kandi Jobs <span>Finland</span></div>
-    <div class="tagline">Lääketieteen opiskelijoille sopivat työmahdollisuudet – yhdestä paikasta.</div>
-  </div>
-  <div class="header-actions">
-    <button id="openAddJobBtn" type="button">+ Lisää oma ilmoitus</button>
-  </div>
-</header>
+def fetch_url(url: str, timeout: int = 20) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "KandiJobsFinlandBot/0.3 (+https://github.com)"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        encoding = resp.headers.get_content_charset() or "utf-8"
+        return raw.decode(encoding, errors="replace")
 
-<main>
-  <section class="hero">
-    <div>
-      <h1>Löydä seuraava työpaikkasi kandina.</h1>
-      <p>Kokoamme yhteen lääketieteen opiskelijoille sopivia tehtäviä hyvinvointialueilta, HUSista, Kuntarekrystä, Työmarkkinatorilta ja VAKEn RSS-syötteestä.</p>
-    </div>
-    <div class="hero-badge">A/B/C-soveltuvuusluokittelu</div>
-  </section>
 
-  <div id="statusNotice" class="notice">Ladataan uusimpia työpaikkoja tiedostosta <code>jobs.json</code>...</div>
-
-  <div class="stats">
-    <div class="stat"><b id="statTotal">0</b><small>näytettävää ilmoitusta</small></div>
-    <div class="stat"><b id="statA" class="accent-green">0</b><small>A-luokan paikkaa</small></div>
-    <div class="stat"><b id="statSources" class="accent-blue">0</b><small>aktiivista lähdettä</small></div>
-    <div class="stat"><b>LK4–LK5</b><small>ensisijainen kohderyhmä</small></div>
-  </div>
-
-  <div class="layout">
-    <aside class="panel" aria-label="Suodattimet">
-      <h2>Rajaa työpaikkoja</h2>
-
-      <label for="q">Hakusana</label>
-      <input id="q" type="search" placeholder="esim. kandi, amanuenssi, HUS">
-
-      <label for="area">Alue</label>
-      <select id="area">
-        <option value="">Kaikki alueet</option>
-      </select>
-
-      <label for="source">Lähde</label>
-      <select id="source">
-        <option value="">Kaikki lähteet</option>
-      </select>
-
-      <label for="kind">Tehtävätyyppi</label>
-      <select id="kind">
-        <option value="">Kaikki tehtävät</option>
-        <option value="Lääkärin sijaisuus">Lääkärin sijaisuus</option>
-        <option value="Osastotyö">Osastotyö</option>
-        <option value="Tutkimus">Tutkimus</option>
-        <option value="Amanuenssuuri">Amanuenssuuri</option>
-        <option value="Muu">Muu</option>
-      </select>
-
-      <label for="lk">Opintovaihe</label>
-      <select id="lk">
-        <option value="">Kaikki vaiheet</option>
-        <option value="LK3">LK3</option>
-        <option value="LK4">LK4</option>
-        <option value="LK5">LK5</option>
-      </select>
-
-      <label for="fit">Soveltuvuus</label>
-      <select id="fit">
-        <option value="">Kaikki luokat</option>
-        <option value="A">A – vahvistettu</option>
-        <option value="B">B – tarkistettava</option>
-        <option value="C">C – ei sovellu</option>
-      </select>
-
-      <div class="filter-actions">
-        <button id="applyBtn" type="button">Hae</button>
-        <button id="resetBtn" class="secondary" type="button">Tyhjennä</button>
-      </div>
-    </aside>
-
-    <section>
-      <div class="results-head">
-        <div>
-          <h2>Työpaikkailmoitukset</h2>
-          <span id="resultText" class="tagline">Ladataan...</span>
-        </div>
-        <div class="results-controls">
-          <select id="sort" aria-label="Järjestys">
-            <option value="fit">Soveltuvuus A–C</option>
-            <option value="newest">Uusimmat ensin</option>
-            <option value="deadline">Pian päättyvät ensin</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="jobsList" aria-live="polite"></div>
-
-      <div class="sources">
-        <h2>Aktiiviset lähteet</h2>
-        <div id="sourceGrid" class="sourcegrid"></div>
-      </div>
-    </section>
-  </div>
-</main>
-
-<footer>
-  Kelpoisuus arvioidaan aina ilmoituksen ehtojen, suoritettujen opintojen ja voimassa olevan lainsäädännön perusteella.
-</footer>
-
-<div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <h2 id="detailTitle">Ilmoitus</h2>
-        <div id="detailEmployer" class="employer"></div>
-      </div>
-      <button type="button" class="modal-close" data-close="detailModal">&times;</button>
-    </div>
-    <div class="modal-body" id="detailBody"></div>
-    <div class="modal-foot" id="detailFoot"></div>
-  </div>
-</div>
-
-<div id="addJobModal" class="modal-backdrop" role="dialog" aria-modal="true">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <h2>Lisää oma ilmoitus</h2>
-        <div class="employer">Tallentuu selaimeesi (localStorage).</div>
-      </div>
-      <button type="button" class="modal-close" data-close="addJobModal">&times;</button>
-    </div>
-    <form id="addJobForm">
-      <div class="modal-body">
-        <label for="newTitle">Tehtävänimike *</label>
-        <input id="newTitle" required>
-        <div class="form-grid-2">
-          <div><label for="newEmployer">Työnantaja *</label><input id="newEmployer" required></div>
-          <div><label for="newArea">Alue *</label><input id="newArea" required value="Uusimaa"></div>
-        </div>
-        <div class="form-grid-2">
-          <div>
-            <label for="newKind">Tehtävätyyppi *</label>
-            <select id="newKind">
-              <option>Lääkärin sijaisuus</option>
-              <option>Osastotyö</option>
-              <option>Amanuenssuuri</option>
-              <option>Tutkimus</option>
-              <option>Muu</option>
-            </select>
-          </div>
-          <div>
-            <label for="newFit">Soveltuvuus *</label>
-            <select id="newFit">
-              <option value="A">A – vahvistettu</option>
-              <option value="B">B – tarkistettava</option>
-              <option value="C">C – ei sovellu</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-grid-2">
-          <div><label for="newDeadline">Hakuaika päättyy *</label><input id="newDeadline" type="date" required></div>
-          <div><label for="newUrl">Linkki *</label><input id="newUrl" type="url" required placeholder="https://..."></div>
-        </div>
-        <label for="newDesc">Kuvaus *</label>
-        <textarea id="newDesc" required></textarea>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="secondary" data-close="addJobModal">Peruuta</button>
-        <button type="submit">Tallenna</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<script>
-(() => {
-  'use strict';
-  const STORAGE_CUSTOM = 'kandi_jobs_custom_v2';
-  const $ = id => document.getElementById(id);
-
-  let liveJobs = [];
-  let sources = [];
-  let customJobs = (() => {
-    try { return JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || '[]'); }
-    catch { return []; }
-  })();
-
-  const esc = s => String(s ?? '')
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-
-  const safeUrl = u => {
-    try { const p = new URL(u); return ['https:', 'http:'].includes(p.protocol) ? p.href : '#'; }
-    catch { return '#'; }
-  };
-
-  const fmtDate = iso => {
-    if (!iso) return '–';
-    const p = String(iso).slice(0, 10).split('-');
-    return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
-  };
-
-  const fitRank = f => (f === 'A' ? 1 : f === 'B' ? 2 : 3);
-  const fitLabel = f => (f === 'A' ? 'A – vahvistettu' : f === 'B' ? 'B – tarkistettava' : 'C – ei sovellu');
-  const fitCls = f => (f === 'A' ? 'a' : f === 'B' ? 'b' : 'c');
-
-  function allJobs() {
-    return [...customJobs, ...liveJobs];
-  }
-
-  function populateSelects() {
-    const items = allJobs();
-    const areas = [...new Set(items.map(j => j.area).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fi'));
-    const areaSel = $('area');
-    const curArea = areaSel.value;
-    areaSel.innerHTML = '<option value="">Kaikki alueet</option>' + areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
-    areaSel.value = curArea;
-
-    const srcs = [...new Set(items.map(j => j.source).filter(Boolean))].sort();
-    const srcSel = $('source');
-    const curSrc = srcSel.value;
-    srcSel.innerHTML = '<option value="">Kaikki lähteet</option>' + srcs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    srcSel.value = curSrc;
-  }
-
-  function getFiltered() {
-    const q = $('q').value.trim().toLowerCase();
-    const area = $('area').value;
-    const source = $('source').value;
-    const kind = $('kind').value;
-    const lk = $('lk').value;
-    const fit = $('fit').value;
-    const sort = $('sort').value;
-
-    const filtered = allJobs().filter(j => {
-      if (area && j.area !== area) return false;
-      if (source && j.source !== source) return false;
-      if (kind && j.kind !== kind) return false;
-      if (lk && !String(j.stage || j.lk || '').includes(lk)) return false;
-      if (fit && j.fit !== fit) return false;
-      if (q) {
-        const hay = `${j.title} ${j.employer} ${j.area} ${j.desc || j.description || ''} ${j.source}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    filtered.sort((a, b) => {
-      if (sort === 'fit') return fitRank(a.fit) - fitRank(b.fit);
-      if (sort === 'deadline') return String(a.deadline || '9999').localeCompare(String(b.deadline || '9999'));
-      return String(b.posted || b.published || '').localeCompare(String(a.posted || a.published || ''));
-    });
-    return filtered;
-  }
-
-  function render() {
-    const list = getFiltered();
-    $('statTotal').textContent = list.length;
-    $('statA').textContent = list.filter(j => j.fit === 'A').length;
-    $('statSources').textContent = sources.filter(s => s.active).length || new Set(liveJobs.map(j => j.source)).size;
-    $('resultText').textContent = `Näytetään ${list.length} ilmoitusta (yhteensä ${allJobs().length}).`;
-
-    const el = $('jobsList');
-    if (!list.length) {
-      el.innerHTML = '<div class="empty">Ei ilmoituksia valituilla suodattimilla. Kokeile tyhjentää hakuehdot.</div>';
-      return;
+def fetch_tyomarkkinatori_page(
+    feed_url: str,
+    query: str = "lääkäri",
+    page_number: int = 0,
+    page_size: int = 30,
+    timeout: int = 20,
+) -> dict[str, Any]:
+    payload = {
+        "query": query,
+        "filters": {},
+        "paging": {"pageNumber": page_number, "pageSize": page_size},
+        "sorting": "LATEST",
     }
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        feed_url,
+        data=data,
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "KandiJobsFinlandBot/0.3 (+https://github.com)",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        encoding = resp.headers.get_content_charset() or "utf-8"
+        return json.loads(raw.decode(encoding, errors="replace"))
 
-    el.innerHTML = list.map(j => {
-      const desc = j.desc || j.description || '';
-      const stage = j.stage || j.lk || 'LK4–LK5';
-      const posted = j.posted || j.published || '';
-      const badge = j.isCustom || j.isUserAdded
-        ? '<span class="pill user">Oma lisäys</span>'
-        : `<span class="pill live">${esc(j.source || 'Live')}</span>`;
-      return `
-        <article class="job">
-          <div class="jobtop">
-            <div>
-              <h3>${esc(j.title)}</h3>
-              <div class="employer">${esc(j.employer)} · ${esc(j.area)}</div>
-            </div>
-            <div class="badges-right">
-              <span class="pill ${fitCls(j.fit)}">${fitLabel(j.fit)}</span>
-              ${badge}
-            </div>
-          </div>
-          <div class="meta">
-            <span class="pill">${esc(j.kind)}</span>
-            <span class="pill">${esc(stage)}</span>
-          </div>
-          <p>${esc(desc)}</p>
-          <div class="jobfoot">
-            <div class="job-dates">
-              <span>Julkaistu: <b>${fmtDate(posted)}</b></span>
-              <span>Päättyy: <b>${fmtDate(j.deadline)}</b></span>
-            </div>
-            <div class="job-actions">
-              <button type="button" class="secondary sm" data-detail="${esc(j.id)}">Tiedot</button>
-              <a class="btn sm" href="${safeUrl(j.url)}" target="_blank" rel="noopener noreferrer">Avaa ilmoitus</a>
-              ${(j.isCustom || j.isUserAdded) ? `<button type="button" class="danger" data-del="${esc(j.id)}">Poista</button>` : ''}
-            </div>
-          </div>
-        </article>`;
-    }).join('');
-  }
 
-  function renderSources() {
-    const active = sources.filter(s => s.active);
-    $('sourceGrid').innerHTML = active.length
-      ? active.map(s => `
-          <div class="source">
-            <b>${esc(s.name)}</b>
-            <small>${esc(s.area)} · ${esc(s.feed_type)}</small>
-            <a href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer">Avaa sivusto →</a>
-          </div>`).join('')
-      : '<div class="tagline">Ei aktiivisia lähteitä määritelty sources.json-tiedostossa.</div>';
-  }
+def _parse_fi_date(raw: Any, fallback: str) -> str:
+    val = str(raw or "").strip()
+    if not val:
+        return fallback
+    parts = val.split(".")
+    if len(parts) == 3:
+        d, m, y = parts
+        if len(y) == 4:
+            return f"{y}-{m.zfill(2)}-{d.zfill(2)}"
+    return val[:10]
 
-  function openDetail(id) {
-    const j = allJobs().find(x => x.id === id);
-    if (!j) return;
-    $('detailTitle').textContent = j.title;
-    $('detailEmployer').textContent = `${j.employer} · ${j.area}`;
-    $('detailBody').innerHTML = `
-      <div class="detail-grid">
-        <div><small>Soveltuvuus</small><b>${fitLabel(j.fit)}</b></div>
-        <div><small>Vaihe</small><b>${esc(j.stage || j.lk || 'LK4–LK5')}</b></div>
-        <div><small>Julkaistu</small><b>${fmtDate(j.posted || j.published)}</b></div>
-        <div><small>Päättyy</small><b>${fmtDate(j.deadline)}</b></div>
-      </div>
-      <p>${esc(j.desc || j.description || '')}</p>`;
-    $('detailFoot').innerHTML = `
-      <button type="button" class="secondary" data-close="detailModal">Sulje</button>
-      <a class="btn" href="${safeUrl(j.url)}" target="_blank" rel="noopener noreferrer">Siirry ilmoitukseen</a>`;
-    $('detailModal').classList.add('open');
-  }
 
-  async function init() {
-    try {
-      const [jobsRes, srcRes] = await Promise.all([
-        fetch('./jobs.json', { cache: 'no-store' }),
-        fetch('./sources.json', { cache: 'no-store' }).catch(() => null),
-      ]);
-      if (!jobsRes.ok) throw new Error(`HTTP ${jobsRes.status}`);
-      const data = await jobsRes.json();
-      liveJobs = Array.isArray(data) ? data : (Array.isArray(data.jobs) ? data.jobs : []);
-      if (srcRes && srcRes.ok) {
-        const sData = await srcRes.json();
-        sources = Array.isArray(sData.sources) ? sData.sources : [];
-      }
-      const updated = data.updated_at ? new Date(data.updated_at).toLocaleString('fi-FI') : 'tuntematon';
-      const errCount = Array.isArray(data.source_errors) ? data.source_errors.length : 0;
-      $('statusNotice').innerHTML = `<b>Live-data käytössä:</b> ${liveJobs.length} ilmoitusta ladattu (päivitetty ${esc(updated)}${errCount ? `, virheitä lähteissä: ${errCount}` : ''}).`;
-    } catch (err) {
-      $('statusNotice').classList.add('warn');
-      $('statusNotice').innerHTML = `<b>Virhe ladattaessa jobs.json-tiedostoa:</b> ${esc(err.message)}. Varmista, että <code>jobs.json</code> on samassa kansiossa kuin <code>index.html</code>.`;
-    }
-    populateSelects();
-    renderSources();
-    render();
-  }
+def _parse_rss_date(raw: str | None, fallback: str) -> str:
+    val = (raw or "").strip()
+    if not val:
+        return fallback
+    try:
+        parsed = email.utils.parsedate_to_datetime(val)
+        return parsed.date().isoformat()
+    except Exception:
+        return val[:10] if len(val) >= 10 else fallback
 
-  ['q', 'area', 'source', 'kind', 'lk', 'fit', 'sort'].forEach(id => {
-    $(id).addEventListener(id === 'q' ? 'input' : 'change', render);
-  });
-  $('applyBtn').addEventListener('click', render);
-  $('resetBtn').addEventListener('click', () => {
-    ['q', 'area', 'source', 'kind', 'lk', 'fit'].forEach(id => $(id).value = '');
-    render();
-  });
 
-  $('jobsList').addEventListener('click', e => {
-    const det = e.target.closest('[data-detail]');
-    if (det) openDetail(det.dataset.detail);
-    const del = e.target.closest('[data-del]');
-    if (del) {
-      customJobs = customJobs.filter(j => j.id !== del.dataset.del);
-      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customJobs));
-      populateSelects();
-      render();
-    }
-  });
+def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any]]:
+    root = ET.fromstring(xml_text)
+    items: list[dict[str, Any]] = []
+    today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
 
-  $('openAddJobBtn').addEventListener('click', () => $('addJobModal').classList.add('open'));
-  document.addEventListener('click', e => {
-    const c = e.target.closest('[data-close]');
-    if (c) $(c.dataset.close).classList.remove('open');
-  });
+    for item in root.findall(".//item"):
+        title = _extract_localized_text(item.findtext("title"))
+        link = (item.findtext("link") or source.get("url") or "").strip()
+        desc_raw = _extract_localized_text(item.findtext("description"))
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", desc_raw)).strip()
+        posted = _parse_rss_date(item.findtext("pubDate"), today)
 
-  $('addJobForm').addEventListener('submit', e => {
-    e.preventDefault();
-    customJobs.unshift({
-      id: 'custom_' + Date.now(),
-      title: $('newTitle').value.trim(),
-      employer: $('newEmployer').value.trim(),
-      area: $('newArea').value.trim(),
-      kind: $('newKind').value,
-      stage: 'LK4–LK5',
-      fit: $('newFit').value,
-      posted: new Date().toISOString().slice(0, 10),
-      deadline: $('newDeadline').value,
-      url: $('newUrl').value.trim(),
-      desc: $('newDesc').value.trim(),
-      source: 'oma',
-      isCustom: true,
-    });
-    localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customJobs));
-    e.target.reset();
-    $('addJobModal').classList.remove('open');
-    populateSelects();
-    render();
-  });
+        if not title or not is_relevant_medical_job(title, desc):
+            continue
 
-  init();
-})();
-</script>
-</body>
-</html>
+        combined = f"{title} {desc} {source.get('name', '')}"
+        digest = hashlib.sha1(f"{source['id']}|{title}|{link}".encode("utf-8")).hexdigest()[:12]
+
+        items.append(
+            {
+                "id": f"src_{digest}",
+                "title": title,
+                "employer": _extract_localized_text(source.get("name")) or "Tuntematon työnantaja",
+                "source": source["id"],
+                "area": detect_area(combined),
+                "kind": detect_kind(combined),
+                "stage": detect_stage(combined),
+                "fit": classify_fit(title, desc),
+                "posted": posted,
+                "deadline": default_deadline,
+                "url": link,
+                "desc": desc[:400] or "Haettu syötteestä. Tarkista tarkemmat ehdot alkuperäisestä ilmoituksesta.",
+                "isCustom": False,
+                "isLive": True,
+            }
+        )
+    return items
+
+
+def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, Any]]:
+    payload = json.loads(body)
+    items_raw = payload.get("items", []) if isinstance(payload, dict) else []
+    today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
+    results: list[dict[str, Any]] = []
+
+    for block in items_raw:
+        if not isinstance(block, dict):
+            continue
+        reqs = block.get("requisitionList", [])
+        if not isinstance(reqs, list):
+            continue
+
+        for req in reqs:
+            if not isinstance(req, dict):
+                continue
+            title = _extract_localized_text(req.get("Title") or req.get("title"))
+            req_id = str(req.get("Id") or req.get("requisitionId") or "").strip()
+            location = _extract_localized_text(req.get("PrimaryLocation"))
+            posted = str(req.get("PostedDate") or today)[:10]
+            desc = location or "HUS rekrytointiportaali (Oracle Cloud)"
+
+            if not title or not is_relevant_medical_job(title, desc):
+                continue
+
+            url = (
+                f"https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/job/{req_id}"
+                if req_id
+                else str(source.get("url") or "")
+            )
+            combined = f"{title} {desc} {source.get('name', '')}"
+            digest = hashlib.sha1(f"{source['id']}|{req_id}|{title}".encode("utf-8")).hexdigest()[:12]
+
+            results.append(
+                {
+                    "id": f"src_{digest}",
+                    "title": title,
+                    "employer": _extract_localized_text(source.get("name")) or "HUS Helsingin yliopistollinen sairaala",
+                    "source": source["id"],
+                    "area": detect_area(combined),
+                    "kind": detect_kind(combined),
+                    "stage": detect_stage(combined),
+                    "fit": classify_fit(title, desc),
+                    "posted": posted or today,
+                    "deadline": default_deadline,
+                    "url": url,
+                    "desc": desc[:400],
+                    "isCustom": False,
+                    "isLive": True,
+                }
+            )
+    return results
+
+
+def parse_kuntarekry_json_items(body: str, source: dict[str, Any]) -> list[dict[str, Any]]:
+    payload = json.loads(body)
+    rows = payload.get("jobs", []) if isinstance(payload, dict) else []
+    if not isinstance(rows, list):
+        rows = []
+
+    today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
+    results: list[dict[str, Any]] = []
+
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+
+        title = _extract_localized_text(row.get("title") or row.get("name"))
+        employer = _extract_localized_text(
+            row.get("organisation")
+            or row.get("organisation_title")
+            or source.get("name")
+        )
+        region = _extract_localized_text(row.get("region"))
+        profession = _extract_localized_text(row.get("profession"))
+        desc = _extract_localized_text(row.get("description"))
+
+        raw_url = str(row.get("url") or "").strip()
+        link = f"https://kuntarekry.fi{raw_url}" if raw_url.startswith("/") else (raw_url or str(source.get("url") or ""))
+
+        posted = _parse_fi_date(row.get("publication_date_start"), today)
+        deadline = _parse_fi_date(row.get("publication_end"), default_deadline)
+
+        context_text = f"{desc} {employer} {region} {profession}"
+        if not title or not is_relevant_medical_job(title, context_text):
+            continue
+
+        combined = f"{title} {context_text}"
+        digest = hashlib.sha1(
+            f"kuntarekry|{row.get('id', '')}|{title}|{employer}".encode("utf-8")
+        ).hexdigest()[:12]
+
+        emp_low = employer.lower()
+        source_id = "hel" if "helsingin kaupunki" in emp_low or "helsinki" in emp_low else source["id"]
+
+        results.append(
+            {
+                "id": f"src_{digest}",
+                "title": title,
+                "employer": employer or source.get("name", "Kuntarekry"),
+                "source": source_id,
+                "area": region or detect_area(combined),
+                "kind": detect_kind(combined),
+                "stage": detect_stage(combined),
+                "fit": classify_fit(title, context_text),
+                "posted": posted,
+                "deadline": deadline,
+                "url": link,
+                "desc": (desc or f"{employer} – {region}".strip(" –"))[:400],
+                "isCustom": False,
+                "isLive": True,
+            }
+        )
+    return results
+
+
+def parse_tyomarkkinatori_items(payload: dict[str, Any], source: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = payload.get("content", []) if isinstance(payload, dict) else []
+    if not isinstance(rows, list):
+        rows = []
+
+    today = dt.date.today().isoformat()
+    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
+    results: list[dict[str, Any]] = []
+
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+
+        job_id = str(row.get("id") or "").strip()
+        title = _extract_localized_text(row.get("title") or row.get("jobTitle"))
+
+        employer_obj = row.get("employer")
+        if isinstance(employer_obj, dict):
+            employer = _extract_localized_text(employer_obj.get("name"))
+        else:
+            employer = _extract_localized_text(employer_obj or row.get("businessName") or source.get("name"))
+
+        desc_raw = _extract_localized_text(row.get("description") or row.get("snippet") or row.get("lead"))
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", desc_raw)).strip()
+
+        area_raw = ""
+        locs = row.get("locations") or row.get("municipalities") or []
+        if isinstance(locs, list) and locs:
+            first = locs[0]
+            if isinstance(first, dict):
+                area_raw = _extract_localized_text(first.get("name") or first.get("region"))
+            else:
+                area_raw = _extract_localized_text(first)
+
+        context_text = f"{desc} {employer} {area_raw}"
+        if not title or not is_relevant_medical_job(title, context_text):
+            continue
+
+        link = (
+            str(row.get("url") or row.get("applyUrl") or "").strip()
+            or (f"https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/{job_id}" if job_id else str(source.get("url") or ""))
+        )
+        posted = str(row.get("publishedAt") or row.get("publicationDate") or today)[:10]
+        deadline = str(row.get("applicationEndDate") or row.get("lastApplicationDate") or default_deadline)[:10]
+
+        combined = f"{title} {context_text}"
+        digest = hashlib.sha1(f"tmt|{job_id}|{title}|{employer}".encode("utf-8")).hexdigest()[:12]
+
+        results.append(
+            {
+                "id": f"src_{digest}",
+                "title": title,
+                "employer": employer or source.get("name", "Työmarkkinatori"),
+                "source": source["id"],
+                "area": area_raw or detect_area(combined),
+                "kind": detect_kind(combined),
+                "stage": detect_stage(combined),
+                "fit": classify_fit(title, context_text),
+                "posted": posted or today,
+                "deadline": deadline or default_deadline,
+                "url": link,
+                "desc": desc[:400],
+                "isCustom": False,
+                "isLive": True,
+            }
+        )
+    return results
+
+
+def load_existing_jobs() -> list[dict[str, Any]]:
+    if not JOBS_PATH.exists():
+        return []
+    try:
+        data = json.loads(JOBS_PATH.read_text(encoding="utf-8"))
+        return data.get("jobs", []) if isinstance(data, dict) else []
+    except Exception:
+        return []
+
+
+def main() -> None:
+    sources_data = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    sources = [s for s in sources_data.get("sources", []) if s.get("active")]
+    today = dt.date.today().isoformat()
+
+    existing = load_existing_jobs()
+    kept_custom = [j for j in existing if j.get("isCustom")]
+    collected: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    for src in sources:
+        feed_url = (src.get("feed_url") or "").strip()
+        if not feed_url:
+            continue
+        try:
+            feed_type = src.get("feed_type")
+            if feed_type == "tyomarkkinatori_post":
+                queries = src.get("queries")
+                if not isinstance(queries, list) or not queries:
+                    queries = [str(src.get("query") or "lääkäri")]
+                max_pages = int(src.get("max_pages") or 8)
+                page_size = int(src.get("page_size") or 30)
+                for q in queries:
+                    for page in range(max_pages):
+                        payload = fetch_tyomarkkinatori_page(
+                            feed_url,
+                            query=str(q),
+                            page_number=page,
+                            page_size=page_size,
+                        )
+                        collected.extend(parse_tyomarkkinatori_items(payload, src))
+                        last_page = payload.get("lastPage")
+                        if isinstance(last_page, int) and page >= last_page:
+                            break
+            elif feed_type == "oracle_ce":
+                body = fetch_url(feed_url)
+                collected.extend(parse_oracle_ce_items(body, src))
+            elif feed_type == "kuntarekry_json":
+                body = fetch_url(feed_url)
+                collected.extend(parse_kuntarekry_json_items(body, src))
+            elif feed_type == "json":
+                body = fetch_url(feed_url)
+                payload = json.loads(body)
+                rows = payload if isinstance(payload, list) else payload.get("items", [])
+                for row in rows:
+                    title = _extract_localized_text(row.get("title"))
+                    desc = _extract_localized_text(row.get("desc") or row.get("description"))
+                    if not title or not is_relevant_medical_job(title, desc):
+                        continue
+                    link = str(row.get("
