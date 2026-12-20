@@ -67,13 +67,46 @@ def classify_fit(title: str, desc: str) -> str:
     return "C"
 
 
+EXCLUDE_KEYWORDS = [
+    "kätilö",
+    "sairaanhoitaja",
+    "lähihoitaja",
+    "terveydenhoitaja",
+    "bioanalyytikko",
+    "röntgenhoitaja",
+    "fysioterapeutti",
+    "farmaseutti",
+    "proviisori",
+    "osastonsihteeri",
+    "laitoshuoltaja",
+    "välinehuoltaja",
+]
+
+DOCTOR_KANDI_KEYWORDS = [
+    "kandi",
+    "amanuenssi",
+    "lk4",
+    "lk5",
+    "yliopisto-opiskelija",
+    "lääketieteen opiskelija",
+    "lääketieteen lisensiaatti",
+    "erikoistuva lääkäri",
+    "erikoislääkäri",
+    "osastonlääkäri",
+    "apulaisylilääkäri",
+    "ylilääkäri",
+    "terveyskeskuslääkäri",
+    "lääkäri",
+]
+
+
 def is_relevant_medical_job(title: str, desc: str) -> bool:
     text = f"{title} {desc}".lower()
-    terms = [
-        "kandi", "lääketieteen", "amanuens", "lk4", "lk5", "sijai",
-        "lääkäri", "terveyskeskus", "sairaala", "päivystys", "tutkimus",
-    ]
-    return any(t in text for t in terms)
+
+    if any(bad in text for bad in EXCLUDE_KEYWORDS):
+        return False
+
+    return any(good in text for good in DOCTOR_KANDI_KEYWORDS)
 
 
 def fetch_url(url: str, timeout: int = 20) -> str:
