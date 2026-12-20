@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import datetime as dt
 import email.utils
 import hashlib
@@ -52,8 +53,6 @@ EXCLUDE_KEYWORDS = [
     "erikoislääkäri",
     "osastonylilääkäri",
     "apulaisylilääkäri",
-    "hammaslääkäri",
-    "eläinlääkäri",
     "johtajaylilääkäri",
 ]
 
@@ -73,6 +72,28 @@ DOCTOR_KANDI_KEYWORDS = [
     "terveyskeskuslääkäri",
     "lääkäri",
 ]
+
+
+def _extract_localized_text(val: Any) -> str:
+    if isinstance(val, dict):
+        for lang in ("fi", "sv", "en"):
+            txt = val.get(lang)
+            if isinstance(txt, str) and txt.strip():
+                return txt.strip()
+        for txt in val.values():
+            if isinstance(txt, str) and txt.strip():
+                return txt.strip()
+        return ""
+
+    text = str(val or "").strip()
+    if text.startswith("{") and text.endswith("}"):
+        try:
+            parsed = ast.literal_eval(text)
+            if isinstance(parsed, dict):
+                return _extract_localized_text(parsed)
+        except Exception:
+            pass
+    return text
 
 
 def detect_area(text: str) -> str:
@@ -199,11 +220,10 @@ def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any
     default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
 
     for item in root.findall(".//item"):
-        title = (item.findtext("title") or "").strip()
+        title = _extract_localized_text(item.findtext("title"))
         link = (item.findtext("link") or source.get("url") or "").strip()
-        desc_raw = item.findtext("description") or ""
-        desc = re.sub(r"<[^>]+>", " ", desc_raw)
-        desc = re.sub(r"\s+", " ", desc).strip()
+        desc_raw = _extract_localized_text(item.findtext("description"))
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", desc_raw)).strip()
         posted = _parse_rss_date(item.findtext("pubDate"), today)
 
         if not title or not is_relevant_medical_job(title, desc):
@@ -216,7 +236,7 @@ def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any
             {
                 "id": f"src_{digest}",
                 "title": title,
-                "employer": source.get("name", "Tuntematon työnantaja"),
+                "employer": _extract_localized_text(source.get("name")) or "Tuntematon työnantaja",
                 "source": source["id"],
                 "area": detect_area(combined),
                 "kind": detect_kind(combined),
@@ -250,9 +270,9 @@ def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, A
         for req in reqs:
             if not isinstance(req, dict):
                 continue
-            title = str(req.get("Title") or req.get("title") or "").strip()
+            title = _extract_localized_text(req.get("Title") or req.get("title"))
             req_id = str(req.get("Id") or req.get("requisitionId") or "").strip()
-            location = str(req.get("PrimaryLocation") or "").strip()
+            location = _extract_localized_text(req.get("PrimaryLocation"))
             posted = str(req.get("PostedDate") or today)[:10]
             desc = location or "HUS rekrytointiportaali (Oracle Cloud)"
 
@@ -271,7 +291,7 @@ def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, A
                 {
                     "id": f"src_{digest}",
                     "title": title,
-                    "employer": source.get("name", "HUS Helsingin yliopistollinen sairaala"),
+                    "employer": _extract_localized_text(source.get("name")) or "HUS Helsingin yliopistollinen sairaala",
                     "source": source["id"],
                     "area": detect_area(combined),
                     "kind": detect_kind(combined),
@@ -302,16 +322,15 @@ def parse_kuntarekry_json_items(body: str, source: dict[str, Any]) -> list[dict[
         if not isinstance(row, dict):
             continue
 
-        title = str(row.get("title") or row.get("name") or "").strip()
-        employer = str(
+        title = _extract_localized_text(row.get("title") or row.get("name"))
+        employer = _extract_localized_text(
             row.get("organisation")
             or row.get("organisation_title")
             or source.get("name")
-            or ""
-        ).strip()
-        region = str(row.get("region") or "").strip()
-        profession = str(row.get("profession") or "").strip()
-        desc = str(row.get("description") or "").strip()
+        )
+        region = _extract_localized_text(row.get("region"))
+        profession = _extract_localized_text(row.get("profession"))
+        desc = _extract_localized_text(row.get("description"))
 
         raw_url = str(row.get("url") or "").strip()
         link = f"https://kuntarekry.fi{raw_url}" if raw_url.startswith("/") else (raw_url or str(source.get("url") or ""))
@@ -366,15 +385,15 @@ def parse_tyomarkkinatori_items(payload: dict[str, Any], source: dict[str, Any])
             continue
 
         job_id = str(row.get("id") or "").strip()
-        title = str(row.get("title") or row.get("jobTitle") or "").strip()
+        title = _extract_localized_text(row.get("title") or row.get("jobTitle"))
 
         employer_obj = row.get("employer")
         if isinstance(employer_obj, dict):
-            employer = str(employer_obj.get("name") or "").strip()
+            employer = _extract_localized_text(employer_obj.get("name"))
         else:
-            employer = str(employer_obj or row.get("businessName") or source.get("name") or "").strip()
+            employer = _extract_localized_text(employer_obj or row.get("businessName") or source.get("name"))
 
-        desc_raw = str(row.get("description") or row.get("snippet") or row.get("lead") or "").strip()
+        desc_raw = _extract_localized_text(row.get("description") or row.get("snippet") or row.get("lead"))
         desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", desc_raw)).strip()
 
         area_raw = ""
@@ -382,9 +401,9 @@ def parse_tyomarkkinatori_items(payload: dict[str, Any], source: dict[str, Any])
         if isinstance(locs, list) and locs:
             first = locs[0]
             if isinstance(first, dict):
-                area_raw = str(first.get("name") or first.get("region") or "").strip()
+                area_raw = _extract_localized_text(first.get("name") or first.get("region"))
             else:
-                area_raw = str(first).strip()
+                area_raw = _extract_localized_text(first)
 
         context_text = f"{desc} {employer} {area_raw}"
         if not title or not is_relevant_medical_job(title, context_text):
@@ -476,67 +495,8 @@ def main() -> None:
                 payload = json.loads(body)
                 rows = payload if isinstance(payload, list) else payload.get("items", [])
                 for row in rows:
-                    title = str(row.get("title", "")).strip()
-                    desc = str(row.get("desc", row.get("description", ""))).strip()
+                    title = _extract_localized_text(row.get("title"))
+                    desc = _extract_localized_text(row.get("desc") or row.get("description"))
                     if not title or not is_relevant_medical_job(title, desc):
                         continue
-                    link = str(row.get("url", src.get("url", ""))).strip()
-                    digest = hashlib.sha1(f"{src['id']}|{title}|{link}".encode("utf-8")).hexdigest()[:12]
-                    collected.append(
-                        {
-                            "id": f"src_{digest}",
-                            "title": title,
-                            "employer": str(row.get("employer") or src.get("name")),
-                            "source": src["id"],
-                            "area": row.get("area") or detect_area(f"{title} {desc}"),
-                            "kind": row.get("kind") or detect_kind(f"{title} {desc}"),
-                            "stage": row.get("stage") or detect_stage(f"{title} {desc}"),
-                            "fit": row.get("fit") or classify_fit(title, desc),
-                            "posted": str(row.get("posted") or today),
-                            "deadline": str(row.get("deadline") or (dt.date.today() + dt.timedelta(days=30)).isoformat()),
-                            "url": link,
-                            "desc": desc[:400],
-                            "isCustom": False,
-                            "isLive": True,
-                        }
-                    )
-            else:
-                body = fetch_url(feed_url)
-                collected.extend(parse_rss_items(body, src))
-        except Exception as exc:
-            errors.append(f"{src['id']}: {exc}")
-
-    # Deduplikointi (id + otsikko/työnantaja) ja vanhentuneiden ilmoitusten siivous
-    by_id: dict[str, dict[str, Any]] = {}
-    for job in kept_custom + collected:
-        deadline = str(job.get("deadline") or "")
-        if deadline and deadline < today and not job.get("isCustom"):
-            continue
-        by_id[job["id"]] = job
-
-    seen_keys: set[tuple[str, str]] = set()
-    final_jobs: list[dict[str, Any]] = []
-    for job in by_id.values():
-        if job.get("isCustom"):
-            final_jobs.append(job)
-            continue
-        key = (
-            str(job.get("title") or "").strip().lower(),
-            str(job.get("employer") or "").strip().lower(),
-        )
-        if key in seen_keys:
-            continue
-        seen_keys.add(key)
-        final_jobs.append(job)
-
-    output = {
-        "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "source_errors": errors,
-        "jobs": final_jobs,
-    }
-    JOBS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Tallennettu {len(output['jobs'])} ilmoitusta -> {JOBS_PATH.name} (virheitä: {len(errors)})")
-
-
-if __name__ == "__main__":
-    main()
+                    link = str(row.get("
