@@ -53,12 +53,13 @@ def detect_stage(text: str) -> str:
 
 
 def classify_fit(title: str, desc: str) -> str:
+    title_low = (title or "").lower()
     text = f"{title} {desc}".lower()
     strong_a = ["lk4", "lk5", "amanuens", "lääketieteen kandidaatti", "kandidaatin"]
     maybe_b = ["kandi", "lääketieteen opiskelija", "sijainen", "kesätyö", "tutkimusavustaja"]
     reject_c = ["erikoislääkäri", "ylilääkäri", "osastonylilääkäri", "vakituinen virka"]
 
-    if any(k in text for k in reject_c) and not any(k in text for k in strong_a):
+    if any(k in title_low for k in reject_c) and not any(k in title_low for k in strong_a):
         return "C"
     if any(k in text for k in strong_a):
         return "A"
@@ -80,6 +81,11 @@ EXCLUDE_KEYWORDS = [
     "osastonsihteeri",
     "laitoshuoltaja",
     "välinehuoltaja",
+    "ylilääkäri",
+    "erikoislääkäri",
+    "osastonylilääkäri",
+    "apulaisylilääkäri",
+    "johtajaylilääkäri",
 ]
 
 DOCTOR_KANDI_KEYWORDS = [
@@ -100,13 +106,13 @@ DOCTOR_KANDI_KEYWORDS = [
 ]
 
 
-def is_relevant_medical_job(title: str, desc: str) -> bool:
-    text = f"{title} {desc}".lower()
+def is_relevant_medical_job(title: str, desc: str = "") -> bool:
+    title_low = (title or "").lower()
 
-    if any(bad in text for bad in EXCLUDE_KEYWORDS):
+    if any(bad in title_low for bad in EXCLUDE_KEYWORDS):
         return False
 
-    return any(good in text for good in DOCTOR_KANDI_KEYWORDS)
+    return any(good in title_low for good in DOCTOR_KANDI_KEYWORDS)
 
 
 def fetch_url(url: str, timeout: int = 20) -> str:
