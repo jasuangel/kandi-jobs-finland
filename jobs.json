@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-20T20:50:39.822146+00:00",
+  "updated_at": "2026-12-20T20:54:27.446889+00:00",
   "source_errors": [],
   "jobs": [
-    {
-      "id": "src_d242e1ce29a5",
-      "title": "Ylihammaslääkäri Suusairauksien yksikkö",
-      "employer": "HUS Helsingin yliopistollinen sairaala",
-      "source": "hus",
-      "area": "Uusimaa",
-      "kind": "Lääkärin sijaisuus",
-      "stage": "LK4–LK5",
-      "fit": "C",
-      "posted": "2026-12-06",
-      "deadline": "2027-01-19",
-      "url": "https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/job/16400",
-      "desc": "HELSINKI UUSIMAA, UUSIMAA, Suomi",
-      "isCustom": false,
-      "isLive": true
-    },
     {
       "id": "src_7a0bc625c57a",
       "title": "Erikoistuva lääkäri Korva-, nenä- ja kurkkutaudit",
@@ -31,22 +15,6 @@
       "deadline": "2027-01-19",
       "url": "https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/job/16919",
       "desc": "HELSINKI UUSIMAA, UUSIMAA, Suomi",
-      "isCustom": false,
-      "isLive": true
-    },
-    {
-      "id": "src_874356839a51",
-      "title": "Kunnaneläinlääkäri",
-      "employer": "Haapajärven kaupunki",
-      "source": "kuntarekry_all",
-      "area": "Pohjois-Pohjanmaa",
-      "kind": "Lääkärin sijaisuus",
-      "stage": "LK4–LK5",
-      "fit": "C",
-      "posted": "2026-12-17",
-      "deadline": "31.12.2026",
-      "url": "https://kuntarekry.fi/fi/tyopaikat/kunnanelainlaakari-haa-04-2-26/",
-      "desc": "Haapajärven kaupungin ympäristöpalveluissa on haettavana kunnaneläinlääkärin vakituinen, 50 %:n…",
       "isCustom": false,
       "isLive": true
     },
