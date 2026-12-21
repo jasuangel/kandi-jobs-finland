@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import ast
 import datetime as dt
-import email.utils
 import hashlib
 import json
 import re
@@ -36,71 +34,11 @@ AREAS = [
     ("Satakunta", ["satakunta", "pori", "satakunnan hyvinvointialue"]),
 ]
 
-EXCLUDE_KEYWORDS = [
-    "kätilö",
-    "sairaanhoitaja",
-    "lähihoitaja",
-    "terveydenhoitaja",
-    "bioanalyytikko",
-    "röntgenhoitaja",
-    "fysioterapeutti",
-    "farmaseutti",
-    "proviisori",
-    "osastonsihteeri",
-    "laitoshuoltaja",
-    "välinehuoltaja",
-    "ylilääkäri",
-    "erikoislääkäri",
-    "osastonylilääkäri",
-    "apulaisylilääkäri",
-    "johtajaylilääkäri",
-]
-
-INCLUDE_KEYWORDS = [
-    "kandi",
-    "amanuenssi",
-    "lk3",
-    "lk4",
-    "lk5",
-    "lääketieteen opiskelija",
-    "lääketieteen kandidaatti",
-    "erikoistuva lääkäri",
-    "terveyskeskuslääkäri",
-    "osastonlääkäri",
-    "lääkäri",
-]
-
-
-def clean_text(val: Any) -> str:
-    if isinstance(val, dict):
-        for key in ("fi", "sv", "en"):
-            v = val.get(key)
-            if isinstance(v, str) and v.strip():
-                return re.sub(r"\s+", " ", v).strip()
-        for v in val.values():
-            if isinstance(v, str) and v.strip():
-                return re.sub(r"\s+", " ", v).strip()
-        return ""
-
-    text = str(val or "").strip()
-    if text.startswith("{") and text.endswith("}"):
-        try:
-            parsed = ast.literal_eval(text)
-            if isinstance(parsed, dict):
-                return clean_text(parsed)
-        except Exception:
-            pass
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def strip_html(text: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or "")).strip()
-
 
 def detect_area(text: str) -> str:
     low = text.lower()
-    for area, keys in AREAS:
-        if any(k in low for k in keys):
+    for area, keywords in AREAS:
+        if any(k in low for k in keywords):
             return area
     return "Muu Suomi"
 
@@ -128,261 +66,259 @@ def detect_stage(text: str) -> str:
 
 
 def classify_fit(title: str, desc: str) -> str:
-    t_low = title.lower()
-    full = f"{title} {desc}".lower()
+    title_low = (title or "").lower()
+    text = f"{title} {desc}".lower()
     strong_a = ["lk4", "lk5", "amanuens", "lääketieteen kandidaatti", "kandidaatin"]
     maybe_b = ["kandi", "lääketieteen opiskelija", "sijainen", "kesätyö", "tutkimusavustaja"]
     reject_c = ["erikoislääkäri", "ylilääkäri", "osastonylilääkäri", "vakituinen virka"]
 
-    if any(k in t_low for k in reject_c) and not any(k in t_low for k in strong_a):
+    if any(k in title_low for k in reject_c) and not any(k in title_low for k in strong_a):
         return "C"
-    if any(k in full for k in strong_a):
+    if any(k in text for k in strong_a):
         return "A"
-    if any(k in full for k in maybe_b):
+    if any(k in text for k in maybe_b):
         return "B"
     return "C"
 
 
-def is_relevant(title: str) -> bool:
-    low = title.lower()
-    if any(bad in low for bad in EXCLUDE_KEYWORDS):
+EXCLUDE_KEYWORDS = [
+    "kätilö",
+    "sairaanhoitaja",
+    "lähihoitaja",
+    "terveydenhoitaja",
+    "bioanalyytikko",
+    "röntgenhoitaja",
+    "fysioterapeutti",
+    "farmaseutti",
+    "proviisori",
+    "osastonsihteeri",
+    "laitoshuoltaja",
+    "välinehuoltaja",
+    "ylilääkäri",
+    "erikoislääkäri",
+    "osastonylilääkäri",
+    "apulaisylilääkäri",
+    "johtajaylilääkäri",
+    "eläinlääkäri",
+    "hammaslääkäri",
+]
+
+DOCTOR_KANDI_KEYWORDS = [
+    "kandi",
+    "amanuenssi",
+    "lk4",
+    "lk5",
+    "yliopisto-opiskelija",
+    "lääketieteen opiskelija",
+    "lääketieteen lisensiaatti",
+    "erikoistuva lääkäri",
+    "erikoislääkäri",
+    "osastonlääkäri",
+    "apulaisylilääkäri",
+    "ylilääkäri",
+    "terveyskeskuslääkäri",
+    "lääkäri",
+]
+
+
+def is_relevant_medical_job(title: str, desc: str = "") -> bool:
+    title_low = (title or "").lower()
+
+    if any(bad in title_low for bad in EXCLUDE_KEYWORDS):
         return False
-    return any(good in low for good in INCLUDE_KEYWORDS)
+
+    return any(good in title_low for good in DOCTOR_KANDI_KEYWORDS)
 
 
-def fetch_text(url: str, timeout: int = 20) -> str:
+def fetch_url(url: str, timeout: int = 20) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "KandiJobsFinlandBot/1.0 (+https://github.com)"},
+        headers={"User-Agent": "KandiJobsFinlandBot/0.2 (+https://github.com)"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
-        charset = resp.headers.get_content_charset() or "utf-8"
-        return raw.decode(charset, errors="replace")
+        encoding = resp.headers.get_content_charset() or "utf-8"
+        return raw.decode(encoding, errors="replace")
 
 
-def parse_fi_date(raw: Any, fallback: str) -> str:
-    s = clean_text(raw)
-    if not s:
+def _parse_fi_date(raw: Any, fallback: str) -> str:
+    val = str(raw or "").strip()
+    if not val:
         return fallback
-    parts = s.split(".")
-    if len(parts) == 3 and len(parts[2]) == 4:
-        return f"{parts[2]}-{parts[1].zfill(2)}-{parts[0].zfill(2)}"
-    return s[:10]
+    parts = val.split(".")
+    if len(parts) == 3:
+        d, m, y = parts
+        if len(y) == 4:
+            return f"{y}-{m.zfill(2)}-{d.zfill(2)}"
+    return val[:10]
 
 
-def parse_rss_date(raw: str | None, fallback: str) -> str:
-    s = (raw or "").strip()
-    if not s:
-        return fallback
-    try:
-        return email.utils.parsedate_to_datetime(s).date().isoformat()
-    except Exception:
-        return s[:10] if len(s) >= 10 else fallback
-
-
-def parse_rss(xml_text: str, src: dict[str, Any]) -> list[dict[str, Any]]:
+def parse_rss_items(xml_text: str, source: dict[str, Any]) -> list[dict[str, Any]]:
     root = ET.fromstring(xml_text)
+    items: list[dict[str, Any]] = []
     today = dt.date.today().isoformat()
-    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
-    out: list[dict[str, Any]] = []
 
     for item in root.findall(".//item"):
-        title = clean_text(item.findtext("title"))
-        if not title or not is_relevant(title):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or source.get("url") or "").strip()
+        desc_raw = item.findtext("description") or ""
+        desc = re.sub(r"<[^>]+>", " ", desc_raw)
+        desc = re.sub(r"\s+", " ", desc).strip()
+
+        if not title or not is_relevant_medical_job(title, desc):
             continue
-        link = clean_text(item.findtext("link")) or clean_text(src.get("url"))
-        desc = strip_html(clean_text(item.findtext("description")))[:400]
-        posted = parse_rss_date(item.findtext("pubDate"), today)
-        employer = clean_text(src.get("name")) or "Tuntematon työnantaja"
-        area = clean_text(src.get("area")) or detect_area(f"{title} {desc} {employer}")
-        digest = hashlib.sha1(f"{src['id']}|{title}|{link}".encode("utf-8")).hexdigest()[:12]
-        out.append({
-            "id": f"src_{digest}",
-            "title": title,
-            "employer": employer,
-            "source": src["id"],
-            "area": area,
-            "kind": detect_kind(f"{title} {desc}"),
-            "stage": detect_stage(f"{title} {desc}"),
-            "fit": classify_fit(title, desc),
-            "posted": posted,
-            "deadline": default_deadline,
-            "url": link,
-            "desc": desc or "Tarkista tarkemmat tiedot ilmoituksesta.",
-            "isCustom": False,
-            "isLive": True,
-        })
-    return out
 
+        combined = f"{title} {desc} {source.get('name', '')}"
+        digest = hashlib.sha1(f"{source['id']}|{title}|{link}".encode("utf-8")).hexdigest()[:12]
 
-def parse_oracle_ce(body: str, src: dict[str, Any]) -> list[dict[str, Any]]:
-    data = json.loads(body)
-    blocks = data.get("items", []) if isinstance(data, dict) else []
-    today = dt.date.today().isoformat()
-    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
-    out: list[dict[str, Any]] = []
-
-    for block in blocks:
-        if not isinstance(block, dict):
-            continue
-        for req in block.get("requisitionList", []) or []:
-            if not isinstance(req, dict):
-                continue
-            title = clean_text(req.get("Title") or req.get("title"))
-            if not title or not is_relevant(title):
-                continue
-            req_id = clean_text(req.get("Id") or req.get("requisitionId"))
-            loc = clean_text(req.get("PrimaryLocation")) or "HUS"
-            posted = clean_text(req.get("PostedDate"))[:10] or today
-            employer = clean_text(src.get("name")) or "HUS"
-            url = (
-                f"https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/job/{req_id}"
-                if req_id else clean_text(src.get("url"))
-            )
-            digest = hashlib.sha1(f"{src['id']}|{req_id}|{title}".encode("utf-8")).hexdigest()[:12]
-            out.append({
+        items.append(
+            {
                 "id": f"src_{digest}",
                 "title": title,
-                "employer": employer,
-                "source": src["id"],
-                "area": detect_area(f"{title} {loc} {employer}"),
-                "kind": detect_kind(f"{title} {loc}"),
-                "stage": detect_stage(f"{title} {loc}"),
-                "fit": classify_fit(title, loc),
-                "posted": posted,
-                "deadline": default_deadline,
-                "url": url,
-                "desc": loc[:400],
+                "employer": source.get("name", "Tuntematon työnantaja"),
+                "source": source["id"],
+                "area": detect_area(combined),
+                "kind": detect_kind(combined),
+                "stage": detect_stage(combined),
+                "fit": classify_fit(title, desc),
+                "posted": today,
+                "deadline": (dt.date.today() + dt.timedelta(days=30)).isoformat(),
+                "url": link,
+                "desc": desc[:400] or "Haettu syötteestä. Tarkista tarkemmat ehdot alkuperäisestä ilmoituksesta.",
                 "isCustom": False,
                 "isLive": True,
-            })
-    return out
+            }
+        )
+    return items
 
 
-def parse_kuntarekry(body: str, src: dict[str, Any]) -> list[dict[str, Any]]:
-    data = json.loads(body)
-    rows = data.get("jobs", []) if isinstance(data, dict) else []
+def parse_oracle_ce_items(body: str, source: dict[str, Any]) -> list[dict[str, Any]]:
+    payload = json.loads(body)
+    items_raw = payload.get("items", []) if isinstance(payload, dict) else []
+    today = dt.date.today().isoformat()
+    results: list[dict[str, Any]] = []
+
+    for block in items_raw:
+        if not isinstance(block, dict):
+            continue
+        reqs = block.get("requisitionList", [])
+        if not isinstance(reqs, list):
+            continue
+
+        for req in reqs:
+            if not isinstance(req, dict):
+                continue
+            title = str(req.get("Title") or req.get("title") or "").strip()
+            req_id = str(req.get("Id") or req.get("requisitionId") or "").strip()
+            location = str(req.get("PrimaryLocation") or "").strip()
+            posted = str(req.get("PostedDate") or today)[:10]
+            desc = location or "HUS rekrytointiportaali (Oracle Cloud)"
+
+            if not title or not is_relevant_medical_job(title, desc):
+                continue
+
+            url = (
+                f"https://ejnv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/fi/sites/CX_1/job/{req_id}"
+                if req_id
+                else str(source.get("url") or "")
+            )
+            combined = f"{title} {desc} {source.get('name', '')}"
+            digest = hashlib.sha1(f"{source['id']}|{req_id}|{title}".encode("utf-8")).hexdigest()[:12]
+
+            results.append(
+                {
+                    "id": f"src_{digest}",
+                    "title": title,
+                    "employer": source.get("name", "HUS Helsingin yliopistollinen sairaala"),
+                    "source": source["id"],
+                    "area": detect_area(combined),
+                    "kind": detect_kind(combined),
+                    "stage": detect_stage(combined),
+                    "fit": classify_fit(title, desc),
+                    "posted": posted or today,
+                    "deadline": (dt.date.today() + dt.timedelta(days=30)).isoformat(),
+                    "url": url,
+                    "desc": desc[:400],
+                    "isCustom": False,
+                    "isLive": True,
+                }
+            )
+    return results
+
+
+def parse_kuntarekry_json_items(body: str, source: dict[str, Any]) -> list[dict[str, Any]]:
+    payload = json.loads(body)
+    rows = payload.get("jobs", []) if isinstance(payload, dict) else []
+    if not isinstance(rows, list):
+        rows = []
+
     today = dt.date.today().isoformat()
     default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
-    out: list[dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
 
     for row in rows:
         if not isinstance(row, dict):
             continue
-        title = clean_text(row.get("title") or row.get("name"))
-        if not title or not is_relevant(title):
+
+        title = str(row.get("title") or row.get("name") or "").strip()
+        employer = str(
+            row.get("organisation")
+            or row.get("organisation_title")
+            or source.get("name")
+            or ""
+        ).strip()
+        region = str(row.get("region") or "").strip()
+        profession = str(row.get("profession") or "").strip()
+        desc = str(row.get("description") or "").strip()
+
+        raw_url = str(row.get("url") or "").strip()
+        if raw_url.startswith("/"):
+            link = f"https://kuntarekry.fi{raw_url}"
+        else:
+            link = raw_url or str(source.get("url") or "")
+
+        posted = _parse_fi_date(row.get("publication_date_start"), today)
+        deadline = _parse_fi_date(row.get("publication_end"), default_deadline)
+
+        context_text = f"{desc} {employer} {region} {profession}"
+        if not title or not is_relevant_medical_job(title, context_text):
             continue
-        employer = clean_text(row.get("organisation") or row.get("organisation_title") or src.get("name")) or "Kuntarekry"
-        region = clean_text(row.get("region"))
-        desc = strip_html(clean_text(row.get("description")))[:400] or f"{employer} – {region}".strip(" –")
-        raw_url = clean_text(row.get("url"))
-        link = f"https://kuntarekry.fi{raw_url}" if raw_url.startswith("/") else (raw_url or clean_text(src.get("url")))
-        posted = parse_fi_date(row.get("publication_date_start"), today)
-        deadline = parse_fi_date(row.get("publication_end"), default_deadline)
-        digest = hashlib.sha1(f"kr|{row.get('id', '')}|{title}|{employer}".encode("utf-8")).hexdigest()[:12]
-        out.append({
-            "id": f"src_{digest}",
-            "title": title,
-            "employer": employer,
-            "source": src["id"],
-            "area": region or detect_area(f"{title} {desc} {employer}"),
-            "kind": detect_kind(f"{title} {desc}"),
-            "stage": detect_stage(f"{title} {desc}"),
-            "fit": classify_fit(title, desc),
-            "posted": posted,
-            "deadline": deadline,
-            "url": link,
-            "desc": desc,
-            "isCustom": False,
-            "isLive": True,
-        })
-    return out
 
+        combined = f"{title} {context_text}"
+        digest = hashlib.sha1(
+            f"kuntarekry|{row.get('id', '')}|{title}|{employer}".encode("utf-8")
+        ).hexdigest()[:12]
 
-def fetch_tyomarkkinatori(src: dict[str, Any]) -> list[dict[str, Any]]:
-    feed_url = clean_text(src.get("feed_url"))
-    queries = src.get("queries") if isinstance(src.get("queries"), list) else ["lääkäri"]
-    max_pages = int(src.get("max_pages") or 3)
-    page_size = int(src.get("page_size") or 30)
-    today = dt.date.today().isoformat()
-    default_deadline = (dt.date.today() + dt.timedelta(days=30)).isoformat()
-    out: list[dict[str, Any]] = []
+        emp_low = employer.lower()
+        source_id = "hel" if "helsingin kaupunki" in emp_low or "helsinki" in emp_low else source["id"]
 
-    for q in queries:
-        for page in range(max_pages):
-            payload = {
-                "query": str(q),
-                "filters": {},
-                "paging": {"pageNumber": page, "pageSize": page_size},
-                "sorting": "LATEST",
+        results.append(
+            {
+                "id": f"src_{digest}",
+                "title": title,
+                "employer": employer or source.get("name", "Kuntarekry"),
+                "source": source_id,
+                "area": region or detect_area(combined),
+                "kind": detect_kind(combined),
+                "stage": detect_stage(combined),
+                "fit": classify_fit(title, context_text),
+                "posted": posted,
+                "deadline": deadline,
+                "url": link,
+                "desc": (desc or f"{employer} – {region}".strip(" –"))[:400],
+                "isCustom": False,
+                "isLive": True,
             }
-            req = urllib.request.Request(
-                feed_url,
-                data=json.dumps(payload).encode("utf-8"),
-                method="POST",
-                headers={
-                    "Content-Type": "application/json",
-                    "Accept": "application/json",
-                    "User-Agent": "KandiJobsFinlandBot/1.0 (+https://github.com)",
-                },
-            )
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                data = json.loads(resp.read().decode("utf-8", errors="replace"))
-
-            rows = data.get("content", []) if isinstance(data, dict) else []
-            if not rows:
-                break
-
-            for row in rows:
-                if not isinstance(row, dict):
-                    continue
-                title = clean_text(row.get("title") or row.get("jobTitle"))
-                if not title or not is_relevant(title):
-                    continue
-                job_id = clean_text(row.get("id"))
-                emp_raw = row.get("employer")
-                employer = clean_text(emp_raw.get("name") if isinstance(emp_raw, dict) else emp_raw) or "Työmarkkinatori"
-                desc = strip_html(clean_text(row.get("description") or row.get("snippet") or row.get("lead")))[:400]
-                locs = row.get("locations") or []
-                area = clean_text(locs[0].get("name") if isinstance(locs, list) and locs and isinstance(locs[0], dict) else "")
-                link = (
-                    clean_text(row.get("url") or row.get("applyUrl"))
-                    or (f"https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat/{job_id}" if job_id else clean_text(src.get("url")))
-                )
-                posted = clean_text(row.get("publishedAt") or row.get("publicationDate"))[:10] or today
-                deadline = clean_text(row.get("applicationEndDate") or row.get("lastApplicationDate"))[:10] or default_deadline
-                digest = hashlib.sha1(f"tmt|{job_id}|{title}|{employer}".encode("utf-8")).hexdigest()[:12]
-                out.append({
-                    "id": f"src_{digest}",
-                    "title": title,
-                    "employer": employer,
-                    "source": src["id"],
-                    "area": area or detect_area(f"{title} {desc} {employer}"),
-                    "kind": detect_kind(f"{title} {desc}"),
-                    "stage": detect_stage(f"{title} {desc}"),
-                    "fit": classify_fit(title, desc),
-                    "posted": posted,
-                    "deadline": deadline,
-                    "url": link,
-                    "desc": desc,
-                    "isCustom": False,
-                    "isLive": True,
-                })
-
-            last_page = data.get("lastPage")
-            if isinstance(last_page, int) and page >= last_page:
-                break
-    return out
+        )
+    return results
 
 
-def load_custom_jobs() -> list[dict[str, Any]]:
+def load_existing_jobs() -> list[dict[str, Any]]:
     if not JOBS_PATH.exists():
         return []
     try:
         data = json.loads(JOBS_PATH.read_text(encoding="utf-8"))
-        jobs = data.get("jobs", []) if isinstance(data, dict) else []
-        return [j for j in jobs if isinstance(j, dict) and j.get("isCustom")]
+        return data.get("jobs", []) if isinstance(data, dict) else []
     except Exception:
         return []
 
@@ -392,53 +328,69 @@ def main() -> None:
     sources = [s for s in sources_data.get("sources", []) if s.get("active")]
     today = dt.date.today().isoformat()
 
+    existing = load_existing_jobs()
+    kept_custom = [j for j in existing if j.get("isCustom")]
     collected: list[dict[str, Any]] = []
     errors: list[str] = []
 
     for src in sources:
-        feed_url = clean_text(src.get("feed_url"))
+        feed_url = (src.get("feed_url") or "").strip()
         if not feed_url:
             continue
-        feed_type = src.get("feed_type")
         try:
-            if feed_type == "tyomarkkinatori_post":
-                collected.extend(fetch_tyomarkkinatori(src))
-            elif feed_type == "oracle_ce":
-                collected.extend(parse_oracle_ce(fetch_text(feed_url), src))
-            elif feed_type == "kuntarekry_json":
-                collected.extend(parse_kuntarekry(fetch_text(feed_url), src))
+            body = fetch_url(feed_url)
+            if src.get("feed_type") == "oracle_ce":
+                collected.extend(parse_oracle_ce_items(body, src))
+            elif src.get("feed_type") == "kuntarekry_json":
+                collected.extend(parse_kuntarekry_json_items(body, src))
+            elif src.get("feed_type") == "json":
+                payload = json.loads(body)
+                rows = payload if isinstance(payload, list) else payload.get("items", [])
+                for row in rows:
+                    title = str(row.get("title", "")).strip()
+                    desc = str(row.get("desc", row.get("description", ""))).strip()
+                    if not title or not is_relevant_medical_job(title, desc):
+                        continue
+                    link = str(row.get("url", src.get("url", ""))).strip()
+                    digest = hashlib.sha1(f"{src['id']}|{title}|{link}".encode("utf-8")).hexdigest()[:12]
+                    collected.append(
+                        {
+                            "id": f"src_{digest}",
+                            "title": title,
+                            "employer": str(row.get("employer") or src.get("name")),
+                            "source": src["id"],
+                            "area": row.get("area") or detect_area(f"{title} {desc}"),
+                            "kind": row.get("kind") or detect_kind(f"{title} {desc}"),
+                            "stage": row.get("stage") or detect_stage(f"{title} {desc}"),
+                            "fit": row.get("fit") or classify_fit(title, desc),
+                            "posted": str(row.get("posted") or today),
+                            "deadline": str(row.get("deadline") or (dt.date.today() + dt.timedelta(days=30)).isoformat()),
+                            "url": link,
+                            "desc": desc[:400],
+                            "isCustom": False,
+                            "isLive": True,
+                        }
+                    )
             else:
-                collected.extend(parse_rss(fetch_text(feed_url), src))
+                collected.extend(parse_rss_items(body, src))
         except Exception as exc:
-            errors.append(f"{src.get('id', 'unknown')}: {exc}")
+            errors.append(f"{src['id']}: {exc}")
 
-    seen_ids: set[str] = set()
-    seen_pairs: set[tuple[str, str]] = set()
-    final_jobs: list[dict[str, Any]] = []
-
-    for job in load_custom_jobs() + collected:
-        jid = str(job.get("id") or "")
+    # Deduplikointi ja vanhentuneiden ilmoitusten siivous
+    by_id: dict[str, dict[str, Any]] = {}
+    for job in kept_custom + collected:
         deadline = str(job.get("deadline") or "")
-        if not job.get("isCustom") and deadline and deadline < today:
+        if deadline and deadline < today and not job.get("isCustom"):
             continue
-        if jid in seen_ids:
-            continue
-        seen_ids.add(jid)
+        by_id[job["id"]] = job
 
-        if not job.get("isCustom"):
-            pair = (job["title"].lower(), job["employer"].lower())
-            if pair in seen_pairs:
-                continue
-            seen_pairs.add(pair)
-        final_jobs.append(job)
-
-    payload = {
+    output = {
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "source_errors": errors,
-        "jobs": final_jobs,
+        "jobs": list(by_id.values()),
     }
-    JOBS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {len(final_jobs)} jobs (errors: {len(errors)})")
+    JOBS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Tallennettu {len(output['jobs'])} ilmoitusta -> {JOBS_PATH.name} (virheitä: {len(errors)})")
 
 
 if __name__ == "__main__":
